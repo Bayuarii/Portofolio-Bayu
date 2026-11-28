@@ -7,4 +7,5 @@ type: Internship
 start: 'Jul 2025'
 end: 'Aug 2025'
 summary: 'Ran user acceptance testing, documented bugs, and reported frontend and backend issues so the dev team could fix them fast.'
+logo: ../../assets/experience/red-system.png
 ---
