@@ -6,4 +6,21 @@ summary: Music and film recommender. A Random Forest guesses a song's mood, and 
 stack: [Streamlit, scikit-learn, LangGraph, Gemini]
 ---
 
-TODO: screenshot dan penjelasan lebih lengkap (dataset, fitur, hasil) untuk RAG.
+## What it does
+
+Recommends music and films. A Random Forest model predicts the mood of a song, and a Gemini agent built with LangGraph tools talks the user through the recommendations.
+
+## How it works
+
+- Mood classifier: Random Forest (scikit-learn).
+- Conversational agent: Gemini with LangGraph tools.
+- Interface: Streamlit.
+- TODO: dataset, features used for mood, how films are matched to a mood.
+
+## My role
+
+TODO: solo or team, which parts I built.
+
+## Results
+
+TODO: model accuracy or evaluation, link to demo or repo.

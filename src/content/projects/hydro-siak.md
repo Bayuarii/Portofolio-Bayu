@@ -8,4 +8,20 @@ link:
   label: Open the live map
 ---
 
-TODO: screenshot peta dan stack yang dipakai.
+## What it does
+
+An interactive web map of palm oil expansion, peatland drainage and flooding in Siak, comparing 2004 against 2024.
+
+Live map: https://hydro-siak.vercel.app
+
+## How it works
+
+TODO: mapping library, data sources, how the 2004 and 2024 layers are compared.
+
+## My role
+
+Team project. TODO: my part in the team.
+
+## Results
+
+TODO: main findings shown on the map.

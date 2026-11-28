@@ -6,6 +6,7 @@ export interface ProjectCard {
   summary: string;
   stack: string[];
   link?: { href: string; label: string };
+  image?: { src: string; alt: string };
 }
 
 defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>();
@@ -38,8 +39,16 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
             <div class="flex h-[26px] items-center gap-1.5 bg-(--frame-bar) px-2.5" aria-hidden="true">
               <span v-for="n in 3" :key="n" class="size-2 rounded-full bg-(--frame-dot)" />
             </div>
-            <!-- TODO: screenshot project -->
-            <div class="flex h-[calc(100%-26px)] items-center justify-center text-[13px] text-label">
+            <img
+              v-if="p.image"
+              :src="p.image.src"
+              :alt="p.image.alt"
+              loading="lazy"
+              decoding="async"
+              class="h-[calc(100%-26px)] w-full object-cover object-top"
+            />
+            <!-- TODO: screenshot project (lihat src/content/README.md) -->
+            <div v-else class="flex h-[calc(100%-26px)] items-center justify-center text-[13px] text-label">
               TODO: screenshot of {{ p.title }}
             </div>
           </div>

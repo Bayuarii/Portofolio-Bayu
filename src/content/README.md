@@ -1,0 +1,59 @@
+# Konten portfolio
+
+Isi folder ini tampil di homepage dan menjadi sumber jawaban chatbot "Ask Bayu".
+Schema (field wajib, tipe) ada di `src/content.config.ts`. Build gagal dengan pesan jelas jika ada field yang salah.
+
+Konten lain (About, Skills, Still in the oven, link kontak) ada di `src/data/site.ts`.
+
+## Menambah project
+
+Buat file baru di `projects/`, misalnya `projects/nama-project.md`:
+
+```md
+---
+title: Nama Project
+order: 7                  # urutan di rel, harus unik
+category: Web app
+summary: Satu atau dua kalimat yang tampil di kartu.
+stack: [Laravel, Vue]     # tampil di kartu jika tidak ada link
+link:                     # opsional, menggantikan stack di kartu
+  href: https://contoh.vercel.app
+  label: Visit the site
+repo: https://github.com/Bayuarii/nama-repo   # opsional
+image: ../../assets/projects/nama-project.png # opsional
+imageAlt: Halaman utama Nama Project          # wajib jika image diisi
+---
+
+## What it does
+## How it works
+## My role
+## Results
+```
+
+Body di bawah frontmatter tidak tampil di kartu, tapi dibaca chatbot. Tulis fakta saja; yang belum diketahui tandai `TODO:`.
+
+Angka "+N more on GitHub" dihitung otomatis: `publicRepos` di `src/data/site.ts` dikurangi jumlah project.
+
+## Menambah screenshot
+
+1. Simpan gambar di `src/assets/projects/` (PNG/JPG, lebar minimal 840px, rasio kira-kira 4:3).
+2. Isi `image` dan `imageAlt` di frontmatter project.
+
+Gambar otomatis dikonversi ke WebP dan diperkecil saat build.
+
+## Menambah experience
+
+Buat file di `experience/`, misalnya `experience/06-nama.md`:
+
+```md
+---
+order: 6                  # urutan di list, harus unik
+org: Nama organisasi
+role: Peran
+year: 2025 – now
+type: organization        # education | organization | work | committee | research
+place: Surabaya           # opsional
+employment: internship    # opsional, dipakai bersama place jika summary kosong
+summary: Satu kalimat pencapaian.   # opsional
+---
+```

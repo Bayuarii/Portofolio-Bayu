@@ -8,4 +8,20 @@ link:
   label: Visit the site
 ---
 
-TODO: deskripsi project dan screenshot.
+## What it does
+
+TODO: short description of ByBangunan.
+
+Site: https://website-by-bangunan.vercel.app
+
+## How it works
+
+TODO: stack.
+
+## My role
+
+TODO: solo or team, which parts I built.
+
+## Results
+
+TODO: outcome for the client or users.
