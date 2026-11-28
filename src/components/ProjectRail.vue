@@ -16,23 +16,23 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
 
 <template>
   <section id="work" class="pt-10 pb-[120px]">
-    <div class="container-page mb-10 flex flex-wrap items-end justify-between gap-4">
+    <div class="container-page mb-10">
       <h2 class="h-section">
         <span class="display">Selected</span> <span class="accent text-accent-serif">work</span>
       </h2>
-      <!-- Tombol diaktifkan oleh scripts/rail-controls.ts; tanpa JS rel tetap bisa digeser (swipe, keyboard) -->
-      <div class="flex gap-2" data-reveal>
-        <button type="button" class="arrow" aria-controls="project-rail" aria-label="Previous projects" data-rail-prev disabled>
-          <Icon name="arrow" :size="20" class="rotate-180" />
-        </button>
-        <button type="button" class="arrow" aria-controls="project-rail" aria-label="Next projects" data-rail-next disabled>
-          <Icon name="arrow" :size="20" />
-        </button>
-      </div>
     </div>
 
-    <!-- Roda mouse vertikal tidak menggeser rel (halaman tetap turun). Geser: tombol panah, swipe, keyboard. -->
-    <div id="project-rail" class="rail" data-rail role="region" aria-label="Projects" tabindex="0">
+    <div class="relative">
+      <!-- Panah di kiri/kanan rel, diaktifkan oleh scripts/rail-controls.ts. Tanpa JS: swipe & keyboard. -->
+      <button type="button" class="arrow left-3 sm:left-5" aria-controls="project-rail" aria-label="Previous projects" data-rail-prev disabled>
+        <Icon name="arrow" :size="20" class="rotate-180" />
+      </button>
+      <button type="button" class="arrow right-3 sm:right-5" aria-controls="project-rail" aria-label="Next projects" data-rail-next disabled>
+        <Icon name="arrow" :size="20" />
+      </button>
+
+      <!-- Roda mouse vertikal tidak menggeser rel (halaman tetap turun). Geser: tombol panah, swipe, keyboard. -->
+      <div id="project-rail" class="rail" data-rail role="region" aria-label="Projects" tabindex="0">
       <article
         v-for="p in projects"
         :key="p.id"
@@ -76,10 +76,11 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
         <span class="accent text-[56px] leading-none text-accent-serif">+{{ moreCount }}</span>
         <span class="font-semibold">More on GitHub</span>
       </a>
+      </div>
     </div>
 
-    <!-- Garis progres posisi rel -->
-    <div class="container-page" aria-hidden="true">
+    <!-- Garis progres posisi rel, sejajar tepi kartu -->
+    <div class="px-5 sm:px-8" aria-hidden="true">
       <div class="relative h-1 overflow-hidden rounded-full bg-line">
         <div class="absolute inset-y-0 left-0 w-1/4 rounded-full bg-accent-serif" data-rail-thumb />
       </div>
@@ -89,7 +90,7 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
 
 <style scoped>
 .rail {
-  --rail-pad: max(20px, calc((100% - 1136px) / 2));
+  --rail-pad: 20px; /* kartu pertama dekat tepi kiri layar */
   display: flex;
   gap: 24px;
   overflow-x: auto;
@@ -106,6 +107,11 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
   width: min(280px, 70vw);
   height: 520px;
 }
+@media (min-width: 640px) {
+  .rail {
+    --rail-pad: 32px;
+  }
+}
 .rail {
   scrollbar-width: none; /* diganti garis progres di bawah rel */
 }
@@ -113,6 +119,10 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
   display: none;
 }
 .arrow {
+  position: absolute;
+  top: calc(50% - 10px); /* tengah kartu (rel punya padding bawah 28px) */
+  z-index: 2;
+  translate: 0 -50%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -122,6 +132,7 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
   border: 1px solid var(--line);
   background: var(--surface-2);
   color: var(--text);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.08);
   cursor: pointer;
   transition:
     border-color 0.3s,
@@ -131,9 +142,16 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
 .arrow:hover:not(:disabled) {
   border-color: var(--hover-border);
 }
+/* Di ujung rel panahnya disembunyikan, supaya tidak menutupi kartu tanpa guna */
 .arrow:disabled {
-  opacity: 0.35;
-  cursor: default;
+  opacity: 0;
+  pointer-events: none;
+}
+/* HP: geser dengan jari, panah tidak menutupi kartu */
+@media (pointer: coarse) {
+  .arrow {
+    display: none;
+  }
 }
 @media (min-width: 1024px) {
   .card {
