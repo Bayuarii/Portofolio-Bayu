@@ -15,18 +15,22 @@ import {
 } from 'simple-icons'; // path SVG + warna brand, hanya dipakai saat build
 import { icons as logoSet } from '@iconify-json/logos'; // logo multi-warna (CC0), hanya saat build
 
-/** Logo multi-warna: SVG utuh dari set `logos`. `flatFills` mengganti isi gradien dengan warna datar, berurutan. */
+/**
+ * Logo multi-warna: SVG utuh dari set `logos`. `flatFills` mengganti isi gradien dengan warna datar, berurutan;
+ * `recolor` mengganti warna isi tertentu, misalnya { '#fff': '#111b21' }.
+ */
 export interface MulticolorLogo {
   viewBox: string;
   body: string;
 }
-function multicolor(name: string, flatFills: string[] = []): MulticolorLogo {
+function multicolor(name: string, flatFills: string[] = [], recolor: Record<string, string> = {}): MulticolorLogo {
   const icon = logoSet.icons[name];
   if (!icon) throw new Error(`Logo "${name}" tidak ada di @iconify-json/logos`);
   let i = 0;
   const body = icon.body
     .replace(/<defs>[\s\S]*?<\/defs>/, '')
-    .replace(/fill="url\(#[^)]+\)"/g, () => `fill="${flatFills[i++] ?? 'currentColor'}"`);
+    .replace(/fill="url\(#[^)]+\)"/g, () => `fill="${flatFills[i++] ?? 'currentColor'}"`)
+    .replace(/fill="(#[0-9a-f]+)"/gi, (match, hex: string) => (recolor[hex.toLowerCase()] ? `fill="${recolor[hex.toLowerCase()]}"` : match));
   return { viewBox: `0 0 ${icon.width ?? logoSet.width} ${icon.height ?? logoSet.height}`, body };
 }
 
@@ -50,7 +54,8 @@ export const person = {
 export const socialLogos = {
   linkedin: multicolor('linkedin-icon'),
   github: siGithub.path,
-  whatsapp: multicolor('whatsapp-icon', ['#25d366', '#ffffff']), // hijau resmi + cincin putih, tanpa gradien
+  // gelembung hijau resmi + cincin putih (tanpa gradien), telepon hitam
+  whatsapp: multicolor('whatsapp-icon', ['#25d366', '#ffffff'], { '#fff': '#111b21' }),
 };
 
 export const navLinks = [
