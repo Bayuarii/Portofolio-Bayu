@@ -9,7 +9,7 @@ import {
   siTailwindcss,
   siTypescript,
   siVuedotjs,
-} from 'simple-icons'; // logo satu warna (path SVG), hanya dipakai saat build
+} from 'simple-icons'; // path SVG + warna brand, hanya dipakai saat build
 
 const whatsappNumber = (import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
 
@@ -51,16 +51,17 @@ export const whatIDo = [
 ] as const;
 
 // Tech stack untuk pita marquee dan kartu "Tools I reach for". Sengaja tanpa library Python.
+// `hex` = warna brand asli; komponen menyesuaikannya agar kontras >= 3:1 di latarnya (lib/color.ts).
 export const stack = [
-  { name: 'Laravel', role: 'Backend', icon: siLaravel.path },
-  { name: 'PHP', role: 'Language', icon: siPhp.path },
-  { name: 'Vue', role: 'Frontend', icon: siVuedotjs.path },
-  { name: 'TypeScript', role: 'Language', icon: siTypescript.path },
-  { name: 'Tailwind CSS', role: 'Styling', icon: siTailwindcss.path },
-  { name: 'PostgreSQL', role: 'Database', icon: siPostgresql.path },
-  { name: 'MySQL', role: 'Database', icon: siMysql.path },
-  { name: 'Python', role: 'ML and data', icon: siPython.path },
-  { name: 'Figma', role: 'UI design', icon: siFigma.path },
+  { name: 'Laravel', role: 'Backend', icon: siLaravel.path, hex: siLaravel.hex },
+  { name: 'PHP', role: 'Language', icon: siPhp.path, hex: siPhp.hex },
+  { name: 'Vue', role: 'Frontend', icon: siVuedotjs.path, hex: siVuedotjs.hex },
+  { name: 'TypeScript', role: 'Language', icon: siTypescript.path, hex: siTypescript.hex },
+  { name: 'Tailwind CSS', role: 'Styling', icon: siTailwindcss.path, hex: siTailwindcss.hex },
+  { name: 'PostgreSQL', role: 'Database', icon: siPostgresql.path, hex: siPostgresql.hex },
+  { name: 'MySQL', role: 'Database', icon: siMysql.path, hex: siMysql.hex },
+  { name: 'Python', role: 'ML and data', icon: siPython.path, hex: siPython.hex },
+  { name: 'Figma', role: 'UI design', icon: siFigma.path, hex: siFigma.hex },
 ] as const;
 
 export const softSkills = [

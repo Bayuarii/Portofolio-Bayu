@@ -83,7 +83,7 @@ Transisi warna 300ms.
 2. Hero: badge nama, "BUILDING / {kata diketik: intelligent, useful, scalable, human} / WEB & ML PRODUCTS".
    "BUILDING" muncul outline lalu terisi. Latar: grid tipis + jaringan node yang tergambar dan berdenyut.
    Tombol: See my work, Download CV.
-3. Pita marquee tech stack (forest + lime), dengan logo satu warna dari `simple-icons`. Hanya tech stack, tanpa library Python.
+3. Pita marquee tech stack (forest + lime), logo berwarna asli dari `simple-icons` di kotak putih. Hanya tech stack, tanpa library Python.
    Daftar tunggal di `stack` (`src/data/site.ts`), dipakai juga oleh kartu "Tools I reach for".
 4. About: teks outline raksasa "WEB DEVELOPER ML ENGINEER" bergerak di belakang. Foto hitam putih yang melayang,
    kotak deteksi "person 0.99", garis scan lime, lencana bulat berputar. Statistik: 3+ years writing code,
@@ -135,7 +135,9 @@ Desain di folder `design/` hanya versi desktop 1440px. Versi HP dan tablet dibua
 - Animasi berjalan juga di HP.
 
 ## Hindari "AI slop"
-- Tidak ada gradien dekoratif, glow, emoji, atau ikon brand berwarna-warni.
+- Tidak ada gradien dekoratif, glow, atau emoji. Ikon brand berwarna hanya untuk logo tech stack (keputusan 2026-11-28):
+  selalu di kotak terang/netral, tidak langsung di atas forest, dan warnanya dikoreksi `readableOn()` (`src/lib/color.ts`)
+  sampai kontras >= 3:1.
 - Tidak ada label kapital kecil dengan garis di atas setiap judul.
 - Tidak ada "→" di teks tombol, tidak ada pemisah "·".
 - Copy ditulis sebagai developer sungguhan, spesifik, tanpa kata pemasaran.

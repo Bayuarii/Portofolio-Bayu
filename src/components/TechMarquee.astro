@@ -1,6 +1,10 @@
 ---
 import BrandIcon from './ui/BrandIcon.astro';
 import { stack } from '@/data/site';
+import { readableOn } from '@/lib/color';
+
+// Logo berwarna asli di kotak putih (warna brand tidak terbaca langsung di atas forest)
+const TILE = '#ffffff';
 ---
 
 <!-- Salinan kedua (aria-hidden) untuk loop marquee -->
@@ -11,7 +15,9 @@ import { stack } from '@/data/site';
         <ul role="list" class="flex gap-14" aria-hidden={copy ? 'true' : undefined}>
           {stack.map((t) => (
             <li class="flex items-center gap-3">
-              <BrandIcon path={t.icon} size={22} />
+              <span class="flex size-9 items-center justify-center rounded-[10px] bg-white" style={`color: ${readableOn(t.hex, TILE)}`}>
+                <BrandIcon path={t.icon} size={20} />
+              </span>
               {t.name}
             </li>
           ))}
