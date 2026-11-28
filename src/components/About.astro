@@ -82,8 +82,10 @@ import { stats } from '@/data/site';
     font-size: clamp(96px, 16vw, 230px);
     line-height: 1;
     letter-spacing: -0.04em;
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--big-stroke);
+    /* stroke dulu, lalu isi warna latar menutup garis kontur yang tumpang tindih */
+    color: var(--bg);
+    -webkit-text-stroke: 3px var(--big-stroke);
+    paint-order: stroke fill;
     white-space: nowrap;
   }
 </style>
