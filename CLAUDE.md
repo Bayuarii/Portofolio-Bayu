@@ -24,7 +24,7 @@ tapi tulis ulang sebagai komponen Astro/Vue yang bersih. Jangan menyalin `suppor
 | Komponen interaktif | Vue 3 sebagai Astro island (`client:visible` / `client:idle`) |
 | Styling | Tailwind CSS, warna lewat CSS variable (lihat Design tokens) |
 | Konten | Markdown + Astro Content Collections (`src/content/projects`, `src/content/experience`) |
-| Animasi | GSAP + ScrollTrigger + SplitText, Motion (motion.dev, versi Vue), Lenis |
+| Animasi | GSAP + ScrollTrigger + SplitText, Motion (motion.dev, paket `motion` vanilla, bisa dipakai di Astro dan Vue), Lenis. Kode di `src/scripts/motion/`, animasi CSS di `src/styles/animations.css` |
 | LLM | Gemini (utama) + Groq (fallback) lewat Vercel AI SDK |
 | Database | Neon Postgres + pgvector, akses lewat Drizzle ORM |
 | Validasi | Zod |

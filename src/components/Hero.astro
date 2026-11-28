@@ -1,9 +1,10 @@
 ---
 import Button from './ui/Button.astro';
 import Icon from './ui/Icon.vue';
+import Typewriter from './Typewriter.vue';
 import { heroWords, person } from '@/data/site';
 
-// Node jaringan di latar: [cx, cy, r, sorot?]
+// Node jaringan di latar: [cx, cy, r, sorot?]. Index dipakai untuk delay denyut.
 const nodes: [number, number, number, boolean?][] = [
   [80, 220, 5], [260, 150, 4], [380, 300, 9, true], [200, 430, 5], [140, 660, 4], [330, 760, 5],
   [1360, 200, 5], [1180, 140, 4], [1070, 290, 9, true], [1250, 420, 5], [1320, 650, 4], [1120, 770, 5],
@@ -24,41 +25,49 @@ const lines = [
     preserveAspectRatio="xMidYMid slice"
   >
     <g fill="none" stroke="var(--node-line)" stroke-width="1.4">
-      {lines.map((d) => <path d={d} />)}
+      {lines.map((d, i) => <path d={d} data-draw style={`--delay: ${0.3 + i * 0.2}s`} />)}
     </g>
     {
-      nodes.map(([cx, cy, r, hot]) =>
-        hot ? (
-          <circle cx={cx} cy={cy} r={r} fill="var(--lime)" stroke="var(--forest)" stroke-width="2" />
-        ) : (
-          <circle cx={cx} cy={cy} r={r} fill="var(--node-fill)" />
-        ),
-      )
+      nodes.map(([cx, cy, r, hot], i) => (
+        <circle
+          cx={cx}
+          cy={cy}
+          r={r}
+          fill={hot ? 'var(--lime)' : 'var(--node-fill)'}
+          stroke={hot ? 'var(--forest)' : undefined}
+          stroke-width={hot ? 2 : undefined}
+          data-pulse
+          style={`--delay: ${((i * 0.37) % 1.4).toFixed(2)}s`}
+        />
+      ))
     }
   </svg>
 
   <div class="relative z-10">
     <p
+      data-intro
+      style="--delay: 0.1s"
       class="m-0 inline-flex items-center gap-2.5 rounded-full bg-forest py-2 pr-[18px] pl-3.5 text-sm font-medium text-white"
     >
-      <span class="size-2 rounded-full bg-lime" aria-hidden="true"></span>{person.name}
+      <span class="size-2 rounded-full bg-lime" aria-hidden="true" data-ping></span>{person.name}
     </p>
 
     <h1 class="mt-9 mb-0 font-bold">
-      <span class="display block text-[clamp(48px,9vw,112px)] leading-none text-(--hero-fill)">Building</span>
+      <span class="display block text-[clamp(48px,9vw,112px)] leading-none text-(--hero-fill)" data-outline-fill>Building</span>
       <span class="my-1.5 flex items-center justify-center gap-7">
         <span class="hidden h-0.5 w-24 bg-sage md:block" aria-hidden="true"></span>
         <span
           class="accent rounded-full bg-lime px-6 pb-2 text-[clamp(52px,9.6vw,120px)] leading-[1.05] text-(--on-lime) md:min-w-[520px] md:px-10"
-          data-typewriter
-          data-words={JSON.stringify(heroWords)}>{heroWords[0]}</span
+          ><Typewriter client:idle words={heroWords} /></span
         >
         <span class="hidden h-0.5 w-24 bg-sage md:block" aria-hidden="true"></span>
       </span>
-      <span class="display block text-[clamp(48px,9vw,112px)] leading-none">Web &amp; ML products</span>
+      <span class="display block text-[clamp(48px,9vw,112px)] leading-none" data-intro style="--delay: 0.6s">Web &amp; ML products</span>
     </h1>
 
     <div
+      data-intro
+      style="--delay: 1s"
       class="mx-auto mt-16 flex max-w-[1100px] flex-col items-start justify-between gap-5 rounded-[28px] border border-line bg-(--surface-glass) p-6 text-left sm:flex-row sm:flex-wrap sm:items-center sm:pl-8"
     >
       <p class="m-0 leading-normal text-text-2">

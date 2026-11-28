@@ -12,7 +12,7 @@ defineProps<{ items: ExperienceItem[] }>();
 
 <template>
   <section id="experience" class="relative overflow-hidden px-5 pt-10 pb-[140px] sm:px-8">
-    <div class="dots deco inset-0" aria-hidden="true" />
+    <div class="dots deco inset-0" aria-hidden="true" data-dots />
 
     <div class="relative z-10 mx-auto flex max-w-[1136px] flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
       <div class="min-w-0 lg:basis-[380px]">
@@ -23,8 +23,8 @@ defineProps<{ items: ExperienceItem[] }>();
       </div>
 
       <div class="relative min-w-0 rounded-[28px] border border-line bg-surface-2 pr-3 pl-5 sm:pl-9 lg:flex-1">
-        <!-- Tinggi ~3 item. Fokus item tengah (opacity, nomor terisi) di langkah 3. -->
-        <ol class="list scrollbar-thin" role="list" aria-label="Experience" tabindex="0">
+        <!-- Tinggi ~3 item. Fokus item tengah diatur scripts/motion/experience-focus.ts -->
+        <ol class="list scrollbar-thin" role="list" aria-label="Experience" tabindex="0" data-lenis-prevent data-focus-list>
           <li
             v-for="(item, i) in items"
             :key="item.id"
@@ -58,6 +58,7 @@ defineProps<{ items: ExperienceItem[] }>();
   opacity: 0.7;
 }
 .list {
+  position: relative; /* acuan offsetTop item untuk experience-focus.ts */
   height: 480px;
   margin: 0;
   padding: 40px 24px 40px 0;
@@ -67,5 +68,25 @@ defineProps<{ items: ExperienceItem[] }>();
   /* fade atas-bawah: menandakan isi bisa di-scroll */
   -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+
+/* Aktif hanya jika JS memasang .js-focus; tanpa JS semua item terlihat penuh */
+.js-focus li {
+  opacity: 0.3;
+  transition: opacity 0.4s;
+}
+.js-focus li[data-active] {
+  opacity: 1;
+}
+[data-dot] {
+  transition:
+    background-color 0.4s,
+    border-color 0.4s,
+    color 0.4s;
+}
+.js-focus li[data-active] [data-dot] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
 }
 </style>

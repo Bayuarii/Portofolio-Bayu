@@ -12,7 +12,7 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
 </script>
 
 <template>
-  <section id="work" class="pt-10 pb-[120px]">
+  <section id="work" class="pt-10 pb-[120px]" data-rail-section>
     <div class="container-page mb-10 flex flex-wrap items-end justify-between gap-4">
       <h2 class="h-section">
         <span class="display">Selected</span> <span class="accent text-accent-serif">work</span>
@@ -25,12 +25,13 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
       </p>
     </div>
 
-    <!-- tabindex agar rel bisa digeser dengan keyboard. Pin GSAP di desktop: langkah 3. -->
-    <div class="rail scrollbar-thin" role="region" aria-label="Projects" tabindex="0">
+    <!-- tabindex agar rel bisa digeser dengan keyboard. Di desktop di-pin oleh scripts/motion/rail-pin.ts -->
+    <div class="rail scrollbar-thin" data-rail role="region" aria-label="Projects" tabindex="0">
       <article
         v-for="p in projects"
         :key="p.id"
-        class="card flex shrink-0 snap-start flex-col overflow-hidden rounded-[28px] border border-line bg-surface-2"
+        class="card lift flex shrink-0 snap-start flex-col overflow-hidden rounded-[28px] border border-line bg-surface-2"
+        data-card
       >
         <div class="h-[220px] shrink-0 bg-forest px-6 pt-6 lg:h-[300px]">
           <div class="h-full overflow-hidden rounded-t-xl bg-surface-2">
@@ -83,6 +84,11 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
 .more {
   width: min(280px, 70vw);
   height: 520px;
+}
+.rail.is-pinned {
+  /* digeser oleh ScrollTrigger; snap akan melawan tween scrollLeft */
+  scroll-snap-type: none;
+  scrollbar-width: none;
 }
 @media (min-width: 1024px) {
   .card {

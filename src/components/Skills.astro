@@ -15,7 +15,7 @@ const cardLabel = 'mt-0 mb-4 text-sm font-semibold text-text-2';
 ---
 
 <section id="skills" class="relative overflow-hidden px-5 pt-10 pb-[120px] sm:px-8">
-  <!-- Kontur topografi. Gerak pelan di langkah 3. -->
+  <!-- Kontur topografi yang bergeser pelan -->
   <svg
     class="deco top-0 -right-[200px] h-[760px] w-[1100px] max-md:hidden"
     viewBox="0 0 1200 800"
@@ -31,20 +31,20 @@ const cardLabel = 'mt-0 mb-4 text-sm font-semibold text-text-2';
     </h2>
 
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-      <div class:list={[card, 'lg:col-span-2']}>
+      <div class:list={[card, 'lift lg:col-span-2']} data-card>
         <h3 class={cardLabel}>What I do</h3>
         <ul role="list" class="flex flex-wrap gap-2.5">{whatIDo.map((s) => <li class="chip">{s}</li>)}</ul>
       </div>
 
-      <div class="flex flex-col items-center justify-center rounded-[28px] bg-forest p-8 text-center text-white">
+      <div class="lift flex flex-col items-center justify-center rounded-[28px] border border-forest bg-forest p-8 text-center text-white" data-card>
         <p class="accent m-0 text-[clamp(72px,8vw,96px)] leading-none text-lime">3+</p>
         <p class="mt-2 mb-0 text-[17px] font-medium">years of programming</p>
       </div>
 
-      <div class:list={[card, 'overflow-hidden px-0! md:col-span-2 lg:col-span-3']}>
+      <div class:list={[card, 'overflow-hidden px-0! md:col-span-2 lg:col-span-3']} data-card>
         <h3 class:list={[cardLabel, 'mx-6 sm:mx-8']}>Tools I reach for</h3>
-        <!-- Salinan kedua untuk loop marquee di langkah 3 -->
-        <div class="flex w-max gap-3" data-marquee>
+        <!-- Salinan kedua (aria-hidden) untuk loop marquee -->
+        <div class="flex w-max gap-3" data-marquee style="--duration: 40s">
           {
             [false, true].map((copy) => (
               <ul role="list" class="flex gap-3" aria-hidden={copy ? 'true' : undefined}>
@@ -63,7 +63,7 @@ const cardLabel = 'mt-0 mb-4 text-sm font-semibold text-text-2';
         </div>
       </div>
 
-      <div class:list={[card, 'md:col-span-2 lg:col-span-3']}>
+      <div class:list={[card, 'md:col-span-2 lg:col-span-3']} data-card>
         <h3 class={cardLabel}>How I work with people</h3>
         <ul role="list" class="flex flex-wrap gap-2.5">{softSkills.map((s) => <li class="chip">{s}</li>)}</ul>
       </div>

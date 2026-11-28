@@ -4,9 +4,9 @@ import { stats } from '@/data/site';
 ---
 
 <div class="relative overflow-hidden">
-  <!-- Teks outline raksasa di belakang. Salinan untuk loop marquee di langkah 3. -->
+  <!-- Teks outline raksasa di belakang, bergerak sebagai marquee -->
   <div class="deco top-1/2 left-0 -translate-y-1/2" aria-hidden="true">
-    <div class="big flex w-max gap-20" data-marquee>
+    <div class="big flex w-max gap-20" data-marquee style="--duration: 45s">
       <span>WEB DEVELOPER</span><span>ML ENGINEER</span><span>WEB DEVELOPER</span><span>ML ENGINEER</span>
     </div>
   </div>
@@ -15,7 +15,7 @@ import { stats } from '@/data/site';
     id="about"
     class="container-page relative z-10 flex flex-col gap-16 py-24 lg:flex-row lg:items-center lg:py-[120px]"
   >
-    <div class="relative min-w-0 lg:basis-[42%]">
+    <div class="relative min-w-0 lg:basis-[42%]" data-float>
       <div
         class="relative flex h-[400px] flex-col items-center justify-center gap-2 overflow-hidden rounded-[28px] bg-(--photo-bg) text-accent-serif sm:h-[520px]"
       >

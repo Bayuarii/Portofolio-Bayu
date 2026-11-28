@@ -13,11 +13,11 @@ import { ovenItems } from '@/data/site';
 
   <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
     {
-      ovenItems.map((item) => (
-        <article class="flex flex-col gap-4 rounded-[28px] border border-forest bg-forest p-7 text-white">
+      ovenItems.map((item, i) => (
+        <article class="lift flex flex-col gap-4 rounded-[28px] border border-forest bg-forest p-7 text-white" data-card>
           <div class="flex items-center justify-between gap-3">
             <span class="inline-flex items-center gap-2 rounded-full bg-lime px-3 py-1.5 text-[13px] font-semibold text-(--on-lime)">
-              <span data-spin class="flex">
+              <span data-spin class="flex" style="--duration: 1.2s">
                 <Icon name="spinner" size={14} strokeWidth={2.5} />
               </span>
               {item.status}
@@ -27,7 +27,7 @@ import { ovenItems } from '@/data/site';
           <h3 class="m-0 text-[26px] leading-[1.15] font-bold tracking-[-0.02em]">{item.title}</h3>
           <p class="m-0 text-[15px] text-on-forest">{item.description}</p>
           <div class="mt-auto h-1.5 overflow-hidden rounded-full bg-(--on-forest-track)" aria-hidden="true">
-            <div class="h-full w-2/5 rounded-full bg-lime" data-progress />
+            <div class="h-full w-2/5 rounded-full bg-lime" data-progress style={`--duration: ${[1.8, 2.2, 1.5][i % 3]}s`} />
           </div>
           <p
             class:list={[
@@ -36,6 +36,7 @@ import { ovenItems } from '@/data/site';
             ]}
           >
             {item.note}
+            {item.terminal && <span data-blink aria-hidden="true">▌</span>}
           </p>
         </article>
       ))
