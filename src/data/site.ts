@@ -63,6 +63,7 @@ export const stats = [
 export const whatIDo = [
   'Full-stack web development',
   'Machine learning',
+  'Deep learning',
   'Medical image analysis',
   'LLM chatbots and agents',
   'Data analysis',
