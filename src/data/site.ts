@@ -12,6 +12,22 @@ import {
   siTypescript,
   siVuedotjs,
 } from 'simple-icons'; // path SVG + warna brand, hanya dipakai saat build
+import { icons as logoSet } from '@iconify-json/logos'; // logo multi-warna (CC0), hanya saat build
+
+/** Logo multi-warna: SVG utuh dari set `logos`. `flatFills` mengganti isi gradien dengan warna datar, berurutan. */
+export interface MulticolorLogo {
+  viewBox: string;
+  body: string;
+}
+function multicolor(name: string, flatFills: string[] = []): MulticolorLogo {
+  const icon = logoSet.icons[name];
+  if (!icon) throw new Error(`Logo "${name}" tidak ada di @iconify-json/logos`);
+  let i = 0;
+  const body = icon.body
+    .replace(/<defs>[\s\S]*?<\/defs>/, '')
+    .replace(/fill="url\(#[^)]+\)"/g, () => `fill="${flatFills[i++] ?? 'currentColor'}"`);
+  return { viewBox: `0 0 ${icon.width ?? logoSet.width} ${icon.height ?? logoSet.height}`, body };
+}
 
 const whatsappNumber = (import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
 
@@ -54,7 +70,16 @@ export const whatIDo = [
 
 // Tech stack untuk pita marquee dan kartu "Tools I reach for". Sengaja tanpa library Python.
 // `hex` = warna brand asli, dipakai apa adanya. Logo dekoratif (nama selalu tertulis di sebelahnya).
-export const stack = [
+// `art` = logo multi-warna, menggantikan `icon` + `hex`.
+export interface StackItem {
+  name: string;
+  role: string;
+  icon: string;
+  hex: string;
+  art?: MulticolorLogo;
+}
+
+export const stack: StackItem[] = [
   { name: 'Laravel', role: 'Backend', icon: siLaravel.path, hex: siLaravel.hex },
   { name: 'PHP', role: 'Language', icon: siPhp.path, hex: siPhp.hex },
   { name: 'JavaScript', role: 'Language', icon: siJavascript.path, hex: siJavascript.hex },
@@ -64,9 +89,15 @@ export const stack = [
   { name: 'Tailwind CSS', role: 'Styling', icon: siTailwindcss.path, hex: siTailwindcss.hex },
   { name: 'PostgreSQL', role: 'Database', icon: siPostgresql.path, hex: siPostgresql.hex },
   { name: 'MySQL', role: 'Database', icon: siMysql.path, hex: siMysql.hex },
-  { name: 'Python', role: 'ML and data', icon: siPython.path, hex: siPython.hex },
-  { name: 'Figma', role: 'UI design', icon: siFigma.path, hex: siFigma.hex },
-] as const;
+  {
+    name: 'Python',
+    role: 'ML and data',
+    icon: siPython.path,
+    hex: siPython.hex,
+    art: multicolor('python', ['#3776ab', '#ffd43b']), // warna resmi biru + kuning, tanpa gradien
+  },
+  { name: 'Figma', role: 'UI design', icon: siFigma.path, hex: siFigma.hex, art: multicolor('figma') },
+];
 
 export const softSkills = [
   'Leadership',

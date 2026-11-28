@@ -14,7 +14,7 @@ import { stack } from '@/data/site';
           {stack.map((t) => (
             <li class="flex items-center gap-3">
               <span class="flex size-9 items-center justify-center rounded-[10px] bg-white" style={`color: #${t.hex}`}>
-                <BrandIcon path={t.icon} size={20} />
+                <BrandIcon path={t.icon} art={t.art} size={20} />
               </span>
               {t.name}
             </li>

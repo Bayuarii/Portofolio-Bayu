@@ -1,20 +1,24 @@
 ---
-// Logo brand satu warna (path dari simple-icons, viewBox 24x24). Warna ikut `currentColor`.
+// Logo brand. Satu warna: `path` dari simple-icons (viewBox 24x24, warna ikut `currentColor`).
+// Multi-warna: `art` (SVG utuh dari set logos, dibuat saat build, jadi aman untuk set:html).
+import type { MulticolorLogo } from '@/data/site';
+
 interface Props {
   path: string;
+  art?: MulticolorLogo;
   size?: number;
   class?: string;
 }
 
-const { path, size = 20, class: className } = Astro.props;
+const { path, art, size = 20, class: className } = Astro.props;
 ---
 
-<svg
-  class={className}
-  width={size}
-  height={size}
-  viewBox="0 0 24 24"
-  fill="currentColor"
-  aria-hidden="true"
-  focusable="false"><path d={path}></path></svg
->
+{
+  art ? (
+    <svg class={className} width={size} height={size} viewBox={art.viewBox} aria-hidden="true" focusable="false" set:html={art.body} />
+  ) : (
+    <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d={path} />
+    </svg>
+  )
+}
