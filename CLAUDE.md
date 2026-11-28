@@ -88,8 +88,9 @@ Transisi warna 300ms.
    kotak deteksi "person 0.99", garis scan lime, lencana bulat berputar. Statistik: 3+ years writing code,
    14 public repositories, 2 medical vision models.
 5. Selected work: rel horizontal, kartu sama ukuran (420x560), bingkai mockup browser, scroll-snap.
-   Roda mouse/touchpad di atas kartu menggeser rel ke samping; di luar rel atau saat rel mentok, halaman scroll biasa
-   (tanpa pin, keputusan 2026-11-28). HP: swipe horizontal dengan snap.
+   Tanpa pin dan tanpa membajak roda mouse: scroll vertikal selalu menggerakkan halaman (keputusan 2026-11-28).
+   Rel digeser lewat tombol panah kiri/kanan di samping judul, swipe horizontal (touchpad/HP), atau keyboard.
+   Garis progres di bawah rel menunjukkan posisi. Snap per kartu.
    Kartu terakhir "+N more on GitHub".
 6. Skills & expertise: bento. What I do (chip), kartu "3+ years of programming", marquee tools, soft skills.
    Latar: kontur topografi yang bergeser pelan.

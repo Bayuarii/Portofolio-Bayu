@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import Icon from './ui/Icon.vue';
+
 export interface ProjectCard {
   id: string;
   title: string;
@@ -18,16 +20,19 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
       <h2 class="h-section">
         <span class="display">Selected</span> <span class="accent text-accent-serif">work</span>
       </h2>
-      <p class="m-0 flex items-center gap-2.5 font-medium text-text-2" data-reveal>
-        Scroll sideways
-        <svg width="40" height="14" viewBox="0 0 40 14" fill="none" stroke="var(--accent-serif)" stroke-width="2" aria-hidden="true">
-          <path d="M0 7h36M30 1l6 6-6 6" />
-        </svg>
-      </p>
+      <!-- Tombol diaktifkan oleh scripts/rail-controls.ts; tanpa JS rel tetap bisa digeser (swipe, keyboard) -->
+      <div class="flex gap-2" data-reveal>
+        <button type="button" class="arrow" aria-controls="project-rail" aria-label="Previous projects" data-rail-prev disabled>
+          <Icon name="arrow" :size="20" class="rotate-180" />
+        </button>
+        <button type="button" class="arrow" aria-controls="project-rail" aria-label="Next projects" data-rail-next disabled>
+          <Icon name="arrow" :size="20" />
+        </button>
+      </div>
     </div>
 
-    <!-- tabindex agar rel bisa digeser dengan keyboard. Roda mouse di atas rel: scripts/motion/rail-wheel.ts -->
-    <div class="rail scrollbar-thin" data-rail role="region" aria-label="Projects" tabindex="0">
+    <!-- Roda mouse vertikal tidak menggeser rel (halaman tetap turun). Geser: tombol panah, swipe, keyboard. -->
+    <div id="project-rail" class="rail" data-rail role="region" aria-label="Projects" tabindex="0">
       <article
         v-for="p in projects"
         :key="p.id"
@@ -72,6 +77,13 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
         <span class="font-semibold">More on GitHub</span>
       </a>
     </div>
+
+    <!-- Garis progres posisi rel -->
+    <div class="container-page" aria-hidden="true">
+      <div class="relative h-1 overflow-hidden rounded-full bg-line">
+        <div class="absolute inset-y-0 left-0 w-1/4 rounded-full bg-accent-serif" data-rail-thumb />
+      </div>
+    </div>
   </section>
 </template>
 
@@ -94,11 +106,34 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
   width: min(280px, 70vw);
   height: 520px;
 }
-@media (pointer: fine) {
-  /* mouse/touchpad: rel digeser halus oleh rail-wheel.ts, snap akan melawan pergeseran itu */
-  .rail {
-    scroll-snap-type: none;
-  }
+.rail {
+  scrollbar-width: none; /* diganti garis progres di bawah rel */
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    opacity 0.3s,
+    background-color 0.3s;
+}
+.arrow:hover:not(:disabled) {
+  border-color: var(--hover-border);
+}
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 @media (min-width: 1024px) {
   .card {
