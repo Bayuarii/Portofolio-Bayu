@@ -1,6 +1,8 @@
 // Copy dan link statis situs. Projects & experience ada di src/content (Content Collections).
 import {
+  siAstro,
   siFigma,
+  siJavascript,
   siLaravel,
   siMysql,
   siPhp,
@@ -51,12 +53,14 @@ export const whatIDo = [
 ] as const;
 
 // Tech stack untuk pita marquee dan kartu "Tools I reach for". Sengaja tanpa library Python.
-// `hex` = warna brand asli; komponen menyesuaikannya agar kontras >= 3:1 di latarnya (lib/color.ts).
+// `hex` = warna brand asli, dipakai apa adanya. Logo dekoratif (nama selalu tertulis di sebelahnya).
 export const stack = [
   { name: 'Laravel', role: 'Backend', icon: siLaravel.path, hex: siLaravel.hex },
   { name: 'PHP', role: 'Language', icon: siPhp.path, hex: siPhp.hex },
-  { name: 'Vue', role: 'Frontend', icon: siVuedotjs.path, hex: siVuedotjs.hex },
+  { name: 'JavaScript', role: 'Language', icon: siJavascript.path, hex: siJavascript.hex },
   { name: 'TypeScript', role: 'Language', icon: siTypescript.path, hex: siTypescript.hex },
+  { name: 'Vue', role: 'Frontend', icon: siVuedotjs.path, hex: siVuedotjs.hex },
+  { name: 'Astro', role: 'Web framework', icon: siAstro.path, hex: siAstro.hex },
   { name: 'Tailwind CSS', role: 'Styling', icon: siTailwindcss.path, hex: siTailwindcss.hex },
   { name: 'PostgreSQL', role: 'Database', icon: siPostgresql.path, hex: siPostgresql.hex },
   { name: 'MySQL', role: 'Database', icon: siMysql.path, hex: siMysql.hex },

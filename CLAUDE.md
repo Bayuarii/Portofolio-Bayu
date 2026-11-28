@@ -136,8 +136,7 @@ Desain di folder `design/` hanya versi desktop 1440px. Versi HP dan tablet dibua
 
 ## Hindari "AI slop"
 - Tidak ada gradien dekoratif, glow, atau emoji. Ikon brand berwarna hanya untuk logo tech stack (keputusan 2026-11-28):
-  selalu di kotak terang/netral, tidak langsung di atas forest, dan warnanya dikoreksi `readableOn()` (`src/lib/color.ts`)
-  sampai kontras >= 3:1.
+  warna asli persis, selalu di kotak terang/netral (tidak langsung di atas forest), nama teknologi selalu tertulis di sebelahnya.
 - Tidak ada label kapital kecil dengan garis di atas setiap judul.
 - Tidak ada "→" di teks tombol, tidak ada pemisah "·".
 - Copy ditulis sebagai developer sungguhan, spesifik, tanpa kata pemasaran.

@@ -1,11 +1,7 @@
 ---
 import BrandIcon from './ui/BrandIcon.astro';
 import { softSkills, stack, whatIDo } from '@/data/site';
-import { readableOn } from '@/lib/color';
 
-// Latar kotak logo = --surface di tokens.css (light / dark). Warna brand disesuaikan per tema.
-const TILE_LIGHT = '#f2f5ef';
-const TILE_DARK = '#202c2f';
 
 const contours = [
   'M600 140c160 0 300 90 320 230s-90 280-260 290-330-60-360-200 140-320 300-320z',
@@ -56,7 +52,7 @@ const cardLabel = 'mt-0 mb-4 text-sm font-semibold text-text-2';
               <ul role="list" class="flex gap-3" aria-hidden={copy ? 'true' : undefined}>
                 {stack.map((t) => (
                   <li class="tool">
-                    <span class="mono" style={`--logo-light: ${readableOn(t.hex, TILE_LIGHT)}; --logo-dark: ${readableOn(t.hex, TILE_DARK)}`}>
+                    <span class="mono" style={`color: #${t.hex}`}>
                       <BrandIcon path={t.icon} size={22} />
                     </span>
                     <span>
@@ -102,12 +98,8 @@ const cardLabel = 'mt-0 mb-4 text-sm font-semibold text-text-2';
     flex: none;
     border-radius: 12px;
     background: var(--surface);
-    color: var(--logo-light);
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-  :global([data-theme='dark']) .mono {
-    color: var(--logo-dark);
   }
 </style>
