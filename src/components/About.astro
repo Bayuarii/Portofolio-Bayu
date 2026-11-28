@@ -63,10 +63,10 @@ const { total: repoCount } = await getRepoStats(person.githubUser, [], person.pu
         I like the moment a model leaves the notebook and turns into something people can click. Most days that
         means Laravel and Vue on one screen, and a CNN training on medical images on the other.
       </p>
-      <dl class="mt-10 grid grid-cols-2 gap-3 sm:max-w-[420px]" data-stagger>
+      <dl class="mt-10 grid grid-cols-3 gap-3" data-stagger>
         {
           stats(repoCount).map((s) => (
-            <div class="flex flex-col-reverse rounded-[20px] border border-line bg-surface-2 p-4 sm:p-5">
+            <div class="flex flex-col-reverse justify-end rounded-[20px] border border-line bg-surface-2 p-4 sm:p-5">
               <dt class="mt-0.5 text-[13px] text-text-2 sm:text-sm">{s.label}</dt>
               <dd class="display m-0 text-[32px] leading-[1.1] text-accent-serif sm:text-[44px]">
                 <span class="sr-only">{s.value}</span>

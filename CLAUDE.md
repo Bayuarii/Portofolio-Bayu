@@ -87,7 +87,7 @@ Transisi warna 300ms.
    Daftar tunggal di `stack` (`src/data/site.ts`), dipakai juga oleh kartu "Tools I reach for".
 4. About: teks outline raksasa "WEB DEVELOPER ML ENGINEER" bergerak di belakang. Foto hitam putih yang melayang,
    kotak deteksi "person 0.99", garis scan lime, lencana bulat berputar. Statistik: 3+ years writing code,
-   N public repositories (otomatis dari GitHub).
+   N public repositories (otomatis dari GitHub), 30+ campus projects.
 5. Selected work: rel horizontal, kartu sama ukuran (420x560), bingkai mockup browser, scroll-snap.
    Tanpa pin dan tanpa membajak roda mouse: scroll vertikal selalu menggerakkan halaman (keputusan 2026-11-28).
    Rel digeser lewat tombol panah kiri/kanan di samping judul, swipe horizontal (touchpad/HP), atau keyboard.
@@ -110,7 +110,7 @@ Desain di folder `design/` hanya versi desktop 1440px. Versi HP dan tablet dibua
 - Ukuran judul pakai `clamp()`, contoh hero `clamp(48px, 9vw, 112px)`, judul section `clamp(40px, 6vw, 72px)`.
 - Nav: di bawah `md` jadi tombol menu (hamburger) yang membuka panel; theme switch dan Let's talk tetap terlihat.
 - Hero: kata yang diketik tanpa `min-width` di HP; garis dekorasi kiri-kanan disembunyikan di bawah `md`.
-- About: foto di atas teks di bawah `lg`; teks raksasa di belakang dikecilkan; statistik tetap 2 kolom tapi angka lebih kecil.
+- About: foto di atas teks di bawah `lg`; teks raksasa di belakang dikecilkan; statistik tetap 3 kolom tapi angka lebih kecil.
 - Selected work: di bawah `lg` scroll horizontal dengan snap; kartu 85vw x 520px.
 - Skills dan Still in the oven: grid 3 kolom jadi 1 kolom di bawah `md`, 2 kolom di `md`.
 - Experience: judul di atas bingkai di bawah `lg`; bingkai tetap setinggi ~3 item.
