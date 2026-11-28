@@ -30,7 +30,8 @@ function multicolor(name: string, flatFills: string[] = []): MulticolorLogo {
   return { viewBox: `0 0 ${icon.width ?? logoSet.width} ${icon.height ?? logoSet.height}`, body };
 }
 
-const whatsappNumber = (import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
+// wa.me butuh format internasional tanpa '+': 0896... -> 62896...
+const whatsappNumber = (import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '').replace(/^0/, '62');
 
 export const person = {
   name: 'Putu Bayu Ari Pradnya',
@@ -40,7 +41,7 @@ export const person = {
   github: 'https://github.com/Bayuarii',
   linkedin: 'https://www.linkedin.com/in/PutuBayuAri',
   cv: '/cv/Putu-Bayu-CV.pdf', // TODO: file CV PDF belum ada di public/cv/
-  // TODO: isi PUBLIC_WHATSAPP_NUMBER di .env. Kosong = tombol WhatsApp disembunyikan.
+  // Dari PUBLIC_WHATSAPP_NUMBER (.env lokal + Environment Variables di Vercel). Kosong = tombol disembunyikan.
   whatsapp: whatsappNumber ? `https://wa.me/${whatsappNumber}` : null,
   publicRepos: 14,
 } as const;
