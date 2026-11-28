@@ -53,14 +53,17 @@ function initHeadings(): void {
       type: 'words',
       mask: 'words',
       autoSplit: true, // split ulang setelah font termuat / resize
-      onSplit: (self) =>
-        gsap.from(self.words, {
+      onSplit: (self) => {
+        // Mask memotong apa pun di luar kotak baris; beri ruang supaya ekor huruf (g, p, j) tidak terpotong.
+        gsap.set(self.masks, { paddingBottom: '0.18em', marginBottom: '-0.18em' });
+        return gsap.from(self.words, {
           yPercent: 110,
           duration: 0.9,
           stagger: 0.07,
           ease: 'expo.out',
           scrollTrigger: { trigger: heading, start: START, once: true },
-        }),
+        });
+      },
     });
   });
 }
