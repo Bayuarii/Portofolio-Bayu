@@ -79,10 +79,13 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
       </div>
     </div>
 
-    <!-- Garis progres posisi rel, sejajar tepi kartu -->
+    <!-- Garis progres, bisa diseret/diklik (rail-controls.ts). Area sentuh 24px, garis terlihat 4px.
+         aria-hidden: pengguna keyboard memakai fokus rel + panah. -->
     <div class="px-5 sm:px-8" aria-hidden="true">
-      <div class="relative h-1 overflow-hidden rounded-full bg-line">
-        <div class="absolute inset-y-0 left-0 w-1/4 rounded-full bg-accent-serif" data-rail-thumb />
+      <div class="track group relative cursor-pointer py-2.5" data-rail-track>
+        <div class="relative h-1 rounded-full bg-line transition-[height] group-hover:h-1.5">
+          <div class="absolute inset-y-0 left-0 w-1/4 cursor-grab rounded-full bg-accent-serif" data-rail-thumb />
+        </div>
       </div>
     </div>
   </section>
@@ -117,6 +120,12 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
 }
 .rail::-webkit-scrollbar {
   display: none;
+}
+.track {
+  touch-action: none; /* seret di HP tidak ikut menggulir halaman */
+}
+.track.is-dragging [data-rail-thumb] {
+  cursor: grabbing;
 }
 .arrow {
   position: absolute;
