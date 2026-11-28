@@ -17,7 +17,7 @@ defineProps<{ items: ExperienceItem[] }>();
     <div class="relative z-10 mx-auto flex max-w-[1136px] flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
       <div class="min-w-0 lg:basis-[380px]">
         <h2 class="accent m-0 text-[clamp(56px,6vw,88px)] leading-none">Experience</h2>
-        <p class="mt-4 mb-0 max-w-[300px] bg-(--bg-glass) text-text-2" data-reveal>
+        <p class="mt-4 mb-0 max-w-[300px] bg-(--bg-glass) text-text-2" data-reveal="lines">
           Campus, research and the work in between. Scroll inside the list, each one comes into focus.
         </p>
       </div>

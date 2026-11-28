@@ -60,7 +60,7 @@ const messages: ChatMessage[] = [
         <span v-for="n in 3" :key="n" class="size-2 rounded-full bg-accent-serif" data-typing />
       </div>
 
-      <ul role="list" class="chips -mx-5 mt-2 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+      <ul role="list" data-stagger class="chips -mx-5 mt-2 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         <li v-for="chip in chips" :key="chip" class="shrink-0">
           <button
             type="button"

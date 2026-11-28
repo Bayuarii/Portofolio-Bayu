@@ -22,7 +22,7 @@ import { person } from '@/data/site';
       <span class="display text-[clamp(56px,10vw,120px)] leading-none">Let's</span>{' '}
       <span class="accent ms-[0.2em] text-[clamp(62px,11vw,132px)] leading-none text-accent-serif">talk.</span>
     </h2>
-    <p class="mx-auto mt-4 mb-0 max-w-[460px] text-[17px] text-text-2" data-reveal>
+    <p class="mx-auto mt-4 mb-0 max-w-[460px] text-[17px] text-text-2" data-reveal="lines">
       A web app, a collaboration, or a question about medical imaging. My inbox is open.
     </p>
     <a
@@ -30,11 +30,11 @@ import { person } from '@/data/site';
       class="mt-5 inline-block text-[clamp(20px,4vw,28px)] font-semibold break-all" data-reveal>{person.email}</a
     >
 
-    <div class="mx-auto mt-10 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center">
-      {person.whatsapp && <Button href={person.whatsapp} size="lg" data-reveal>Chat on WhatsApp</Button>}
-      <Button href={person.cv} variant="accent" size="lg" download data-reveal><Icon name="download" />Download CV (PDF)</Button>
-      <Button href={person.linkedin} variant="outline" size="lg" data-reveal>LinkedIn</Button>
-      <Button href={person.github} variant="outline" size="lg" data-reveal>GitHub</Button>
+    <div class="mx-auto mt-10 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center" data-stagger>
+      {person.whatsapp && <Button href={person.whatsapp} size="lg">Chat on WhatsApp</Button>}
+      <Button href={person.cv} variant="accent" size="lg" download><Icon name="download" />Download CV (PDF)</Button>
+      <Button href={person.linkedin} variant="outline" size="lg">LinkedIn</Button>
+      <Button href={person.github} variant="outline" size="lg">GitHub</Button>
     </div>
   </div>
 </section>

@@ -33,7 +33,7 @@ const cardLabel = 'mt-0 mb-4 text-sm font-semibold text-text-2';
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       <div class:list={[card, 'lift lg:col-span-2']} data-card>
         <h3 class={cardLabel}>What I do</h3>
-        <ul role="list" class="flex flex-wrap gap-2.5">{whatIDo.map((s) => <li class="chip">{s}</li>)}</ul>
+        <ul role="list" class="flex flex-wrap gap-2.5" data-stagger>{whatIDo.map((s) => <li class="chip">{s}</li>)}</ul>
       </div>
 
       <div class="lift flex flex-col items-center justify-center rounded-[28px] border border-forest bg-forest p-8 text-center text-white" data-card>
@@ -65,7 +65,7 @@ const cardLabel = 'mt-0 mb-4 text-sm font-semibold text-text-2';
 
       <div class:list={[card, 'md:col-span-2 lg:col-span-3']} data-card>
         <h3 class={cardLabel}>How I work with people</h3>
-        <ul role="list" class="flex flex-wrap gap-2.5">{softSkills.map((s) => <li class="chip">{s}</li>)}</ul>
+        <ul role="list" class="flex flex-wrap gap-2.5" data-stagger>{softSkills.map((s) => <li class="chip">{s}</li>)}</ul>
       </div>
     </div>
   </div>
