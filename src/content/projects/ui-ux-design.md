@@ -4,6 +4,8 @@ order: 4
 category: Design
 summary: 'TODO: what kind of interfaces I design and for whom.'
 stack: [Figma]
+image: ../../assets/projects/ui-ux-design.png
+imageAlt: Figma prototype flows for three mobile apps, a merch store, a property listing app and a yellow-themed app
 ---
 
 ## What it does
