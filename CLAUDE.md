@@ -58,7 +58,7 @@ Font: `Instrument Serif` italic untuk kata aksen, `Inter Tight` untuk semua teks
 ```css
 :root {                       /* light */
   --bg: #FFFFFF;  --surface: #F2F5EF;  --surface-2: #FFFFFF;  --line: #DCE5D4;
-  --text: #273338; --text-2: #52605A;  --label: #618764;      --accent-serif: #2B5748;
+  --text: #273338; --text-2: #52605A;  --label: #527554;      --accent-serif: #2B5748;
   --forest: #2B5748; --lime: #D3F36B;  --sage: #9CB080;
   --btn-bg: #2B5748; --btn-text: #FFFFFF;
 }
@@ -69,6 +69,7 @@ Font: `Instrument Serif` italic untuk kata aksen, `Inter Tight` untuk semua teks
   --btn-bg: #D3F36B; --btn-text: #273338;
 }
 ```
+`--label` light memakai `#527554` (mockup `#618764` hanya 4.07:1). Token turunan lain ada di `src/styles/tokens.css`.
 Aturan warna: latar putih/gelap + satu bidang berwarna saja (`--forest`). Lime hanya untuk sorotan kecil
 (kapsul kata hero, label status, tombol utama di dark mode). Jangan membuat kartu dengan warna berbeda-beda.
 

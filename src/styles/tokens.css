@@ -7,7 +7,7 @@
   --line: #dce5d4;
   --text: #273338;
   --text-2: #52605a;
-  --label: #618764;
+  --label: #527554; /* #618764 di mockup hanya 4.07:1, digelapkan agar >= 4.5:1 */
   --accent-serif: #2b5748;
   --forest: #2b5748;
   --lime: #d3f36b;
@@ -18,12 +18,41 @@
   /* turunan dari mockup */
   --grid-line: #eef3ea;
   --nav-bg: rgb(255 255 255 / 0.9);
+  --nav-cv-border: #2b5748;
+  --surface-glass: rgb(242 245 239 / 0.92);
+  --bg-glass: rgb(255 255 255 / 0.85);
   --outline-stroke: #2b5748;
+  --hero-fill: #2b5748;
   --hover-border: #9cb080;
+  --link-hover: #2b5748;
+  --btn-outline: #273338;
+  --btn-accent-bg: #d3f36b;
+  --btn-accent-text: #273338;
+  --btn-accent-border: #d3f36b;
+  --photo-bg: #e4ecdd;
+  --frame-bar: #eef3ea;
+  --frame-dot: #c9dab9;
+  --dashed: #9cb080;
+  --chat-bg: #fbfcfa;
+  --chat-line: #eef3ea;
+  --deco-line: #e3ebdb;
+  --dot-pattern: #dce5d4;
+  --big-stroke: #dce5d4;
+  --node-line: #c9dab9;
+  --node-fill: #9cb080;
   --switch-track: #eef3ea;
   --switch-knob: #ffffff;
   --switch-knob-icon: #2b5748;
   --switch-idle-icon: #9cb080;
+  --fab-dot-bg: #d3f36b;
+  --fab-dot-text: #273338;
+
+  /* di atas bidang forest, sama di dua tema */
+  --on-forest-text: #c9d8c2;
+  --on-forest-track: #3d6a5a;
+  --on-forest-well: #23493c;
+  --on-forest-ring: #3a6b5a;
+  --on-lime: #273338;
 }
 
 [data-theme='dark'] {
@@ -44,10 +73,32 @@
 
   --grid-line: #1b2528;
   --nav-bg: rgb(22 31 34 / 0.88);
+  --nav-cv-border: #3a6656;
+  --surface-glass: rgb(32 44 47 / 0.92);
+  --bg-glass: rgb(18 26 28 / 0.85);
   --outline-stroke: #9cb080;
+  --hero-fill: #eaf0e6;
   --hover-border: #d3f36b;
+  --link-hover: #d3f36b;
+  --btn-outline: #5e6e68;
+  --btn-accent-bg: transparent;
+  --btn-accent-text: #eaf0e6;
+  --btn-accent-border: #5e6e68;
+  --photo-bg: #1e2b2a;
+  --frame-bar: #202c2f;
+  --frame-dot: #3a4a48;
+  --dashed: #4b6355;
+  --chat-bg: #161f22;
+  --chat-line: #2c3a3c;
+  --deco-line: #22302f;
+  --dot-pattern: #22302f;
+  --big-stroke: #263331;
+  --node-line: #2e4a3e;
+  --node-fill: #4e6b57;
   --switch-track: #202c2f;
   --switch-knob: #d3f36b;
   --switch-knob-icon: #273338;
   --switch-idle-icon: #6f8077;
+  --fab-dot-bg: #2b5748;
+  --fab-dot-text: #d3f36b;
 }
