@@ -5,8 +5,8 @@ category: Web app
 summary: A personal library for AI prompts, with tags, favorites and usage counts behind token auth.
 stack: [Laravel 12, Vue 3, PostgreSQL]
 repo: https://github.com/Bayuarii/PROMPTLAB
-image: ../../assets/projects/promptlab-v2.png
-imageAlt: PromptLab landing page and the dashboard with prompt totals, category chart and recent prompts
+image: ../../assets/projects/promptlab-stack.png
+imageAlt: PromptLab landing page above the dashboard with prompt totals, category chart and recent prompts
 ---
 
 ## What it does

@@ -7,6 +7,8 @@ link:
   href: https://hydro-siak.vercel.app
   label: Open the live map
 repo: https://github.com/Bayuarii/HYDRO-Siak
+image: ../../assets/projects/hydro-siak.png
+imageAlt: HYDRO-Siak title screen, a 2004 versus 2024 land-use comparison map, and the 2024 flood potential map of Siak
 ---
 
 ## What it does

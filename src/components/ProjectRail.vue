@@ -41,7 +41,8 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
         class="card lift flex shrink-0 snap-start flex-col overflow-hidden rounded-[28px] border border-line bg-surface-2"
         data-card
       >
-        <div class="h-[220px] shrink-0 bg-forest px-6 pt-6 lg:h-[300px]">
+        <!-- bingkai hijau 12px: area screenshot lebih luas -->
+        <div class="h-[220px] shrink-0 bg-forest px-3 pt-3 lg:h-[300px]">
           <div class="h-full overflow-hidden rounded-t-xl bg-surface-2">
             <div class="flex h-[26px] items-center gap-1.5 bg-(--frame-bar) px-2.5" aria-hidden="true">
               <span v-for="n in 3" :key="n" class="size-2 rounded-full bg-(--frame-dot)" />
