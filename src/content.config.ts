@@ -29,7 +29,7 @@ export const experienceTypes = ['Internship', 'Organization', 'Training', 'Event
 
 const experience = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/experience' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     order: z.number().int(), // 1 = paling atas
     org: z.string(),
     place: z.string(),
@@ -38,6 +38,8 @@ const experience = defineCollection({
     start: z.string(), // contoh "Feb 2026"
     end: z.string(),
     summary: z.string(), // bahasa Inggris
+    // Logo persegi di src/assets/experience/ (path relatif dari file .md). Kosong = nomor urut.
+    logo: image().optional(),
   }),
 });
 

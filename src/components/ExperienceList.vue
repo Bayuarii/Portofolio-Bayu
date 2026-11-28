@@ -7,6 +7,7 @@ export interface ExperienceItem {
   period: string;
   role: string;
   summary: string;
+  logo?: { src: string; alt: string };
 }
 
 defineProps<{ items: ExperienceItem[] }>();
@@ -25,7 +26,7 @@ defineProps<{ items: ExperienceItem[] }>();
         </p>
       </div>
 
-      <div class="relative min-w-0 rounded-[28px] border border-line bg-surface-2 pr-3 pl-5 sm:pl-9 lg:flex-1" data-reveal>
+      <div class="relative min-w-0 rounded-[28px] border border-line bg-surface-2 pr-3 pl-3 sm:pl-7 lg:flex-1" data-reveal>
         <!-- Tinggi ~3 item. Fokus item tengah diatur scripts/motion/experience-focus.ts -->
         <ol class="list scrollbar-thin" role="list" aria-label="Experience" tabindex="0" data-lenis-prevent data-focus-list>
           <li
@@ -34,11 +35,22 @@ defineProps<{ items: ExperienceItem[] }>();
             class="item relative flex snap-center gap-4 border-b border-dashed border-line py-6 last:border-b-0 sm:gap-6"
           >
             <span
-              class="relative z-[1] flex size-[46px] flex-none items-center justify-center rounded-full border-2 border-line bg-surface-2 font-bold text-label"
+              class="relative z-[1] flex size-[46px] flex-none items-center justify-center overflow-hidden rounded-full border-2 border-line bg-surface-2 font-bold text-label"
               aria-hidden="true"
               data-dot
-              >{{ i + 1 }}</span
             >
+              <img
+                v-if="item.logo"
+                :src="item.logo.src"
+                alt=""
+                width="46"
+                height="46"
+                loading="lazy"
+                decoding="async"
+                class="size-full rounded-full object-cover"
+              />
+              <template v-else>{{ i + 1 }}</template>
+            </span>
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <p class="m-0 text-[15px] font-semibold text-label">{{ item.meta }}</p>
@@ -64,7 +76,8 @@ defineProps<{ items: ExperienceItem[] }>();
   position: relative; /* acuan offsetTop item untuk experience-focus.ts */
   height: 480px;
   margin: 0;
-  padding: 40px 24px 40px 0;
+  /* kiri 8px: ruang untuk cincin item aktif (overflow list memotong apa pun di luar batasnya) */
+  padding: 40px 24px 40px 8px;
   overflow-y: auto;
   scroll-snap-type: y proximity;
   box-sizing: border-box;
@@ -109,5 +122,7 @@ defineProps<{ items: ExperienceItem[] }>();
   background: var(--forest);
   border-color: var(--forest);
   color: #fff;
+  /* untuk lingkaran berlogo: cincin forest di luar, logo tetap terlihat */
+  box-shadow: 0 0 0 3px var(--surface-2), 0 0 0 5px var(--forest);
 }
 </style>

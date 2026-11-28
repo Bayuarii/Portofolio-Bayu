@@ -57,5 +57,6 @@ type: Internship          # Internship | Organization | Training | Event
 start: Jan 2026
 end: Mar 2026
 summary: Satu kalimat pencapaian, bahasa Inggris.
+logo: ../../assets/experience/nama.png   # opsional, PNG persegi (mis. 256x256); kosong = nomor urut
 ---
 ```

@@ -40,11 +40,15 @@ export async function getProjects(): Promise<ProjectCard[]> {
 
 export async function getExperience(): Promise<ExperienceItem[]> {
   const entries = sortByOrder(await getCollection('experience'), 'experience');
-  return entries.map(({ id, data }) => ({
+  return Promise.all(entries.map(async ({ id, data }) => ({
     id,
     meta: `${data.org}, ${data.place}`,
     period: `${data.start} – ${data.end}`,
     role: data.role,
     summary: data.summary,
-  }));
+    // Tampil 46px; 3x supaya tajam di layar HiDPI
+    logo: data.logo
+      ? { src: (await getImage({ src: data.logo, width: 144, height: 144, format: 'webp' })).src, alt: `${data.org} logo` }
+      : undefined,
+  })));
 }
