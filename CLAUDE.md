@@ -83,7 +83,8 @@ Transisi warna 300ms.
 2. Hero: badge nama, "BUILDING / {kata diketik: intelligent, useful, scalable, human} / WEB & ML PRODUCTS".
    "BUILDING" muncul outline lalu terisi. Latar: grid tipis + jaringan node yang tergambar dan berdenyut.
    Tombol: See my work, Download CV.
-3. Pita marquee tech stack (forest + lime).
+3. Pita marquee tech stack (forest + lime), dengan logo satu warna dari `simple-icons`. Hanya tech stack, tanpa library Python.
+   Daftar tunggal di `stack` (`src/data/site.ts`), dipakai juga oleh kartu "Tools I reach for".
 4. About: teks outline raksasa "WEB DEVELOPER ML ENGINEER" bergerak di belakang. Foto hitam putih yang melayang,
    kotak deteksi "person 0.99", garis scan lime, lencana bulat berputar. Statistik: 3+ years writing code,
    14 public repositories, 2 medical vision models.

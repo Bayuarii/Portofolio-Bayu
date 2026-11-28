@@ -1,5 +1,6 @@
 ---
-import { softSkills, tools, whatIDo } from '@/data/site';
+import BrandIcon from './ui/BrandIcon.astro';
+import { softSkills, stack, whatIDo } from '@/data/site';
 
 const contours = [
   'M600 140c160 0 300 90 320 230s-90 280-260 290-330-60-360-200 140-320 300-320z',
@@ -48,9 +49,9 @@ const cardLabel = 'mt-0 mb-4 text-sm font-semibold text-text-2';
           {
             [false, true].map((copy) => (
               <ul role="list" class="flex gap-3" aria-hidden={copy ? 'true' : undefined}>
-                {tools.map((t) => (
+                {stack.map((t) => (
                   <li class="tool">
-                    <span class="mono" aria-hidden="true">{t.abbr}</span>
+                    <span class="mono"><BrandIcon path={t.icon} size={20} /></span>
                     <span>
                       <span class="block leading-tight font-semibold">{t.name}</span>
                       <span class="text-[13px] text-text-2">{t.role}</span>

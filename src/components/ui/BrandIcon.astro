@@ -1,0 +1,20 @@
+---
+// Logo brand satu warna (path dari simple-icons, viewBox 24x24). Warna ikut `currentColor`.
+interface Props {
+  path: string;
+  size?: number;
+  class?: string;
+}
+
+const { path, size = 20, class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"><path d={path}></path></svg
+>

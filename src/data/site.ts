@@ -1,4 +1,15 @@
 // Copy dan link statis situs. Projects & experience ada di src/content (Content Collections).
+import {
+  siFigma,
+  siLaravel,
+  siMysql,
+  siPhp,
+  siPostgresql,
+  siPython,
+  siTailwindcss,
+  siTypescript,
+  siVuedotjs,
+} from 'simple-icons'; // logo satu warna (path SVG), hanya dipakai saat build
 
 const whatsappNumber = (import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
 
@@ -25,18 +36,6 @@ export const navLinks = [
 
 export const heroWords = ['intelligent', 'useful', 'scalable', 'human'] as const;
 
-export const techStack = [
-  'Laravel',
-  'Vue',
-  'TypeScript',
-  'PostgreSQL',
-  'Python',
-  'PyTorch',
-  'TensorFlow',
-  'OpenCV',
-  'LangGraph',
-] as const;
-
 export const stats = [
   { value: '3+', label: 'years writing code' },
   { value: String(person.publicRepos), label: 'public repositories' },
@@ -51,17 +50,17 @@ export const whatIDo = [
   'Data analysis',
 ] as const;
 
-export const tools = [
-  { abbr: 'La', name: 'Laravel', role: 'Backend' },
-  { abbr: 'Vu', name: 'Vue', role: 'Frontend' },
-  { abbr: 'Tw', name: 'Tailwind CSS', role: 'Styling' },
-  { abbr: 'Pg', name: 'PostgreSQL', role: 'Database' },
-  { abbr: 'Py', name: 'Python', role: 'ML and data' },
-  { abbr: 'Pt', name: 'PyTorch', role: 'Deep learning' },
-  { abbr: 'Tf', name: 'TensorFlow', role: 'Deep learning' },
-  { abbr: 'Cv', name: 'OpenCV', role: 'Image processing' },
-  { abbr: 'Sk', name: 'scikit-learn', role: 'Classic ML' },
-  { abbr: 'Fg', name: 'Figma', role: 'UI design' },
+// Tech stack untuk pita marquee dan kartu "Tools I reach for". Sengaja tanpa library Python.
+export const stack = [
+  { name: 'Laravel', role: 'Backend', icon: siLaravel.path },
+  { name: 'PHP', role: 'Language', icon: siPhp.path },
+  { name: 'Vue', role: 'Frontend', icon: siVuedotjs.path },
+  { name: 'TypeScript', role: 'Language', icon: siTypescript.path },
+  { name: 'Tailwind CSS', role: 'Styling', icon: siTailwindcss.path },
+  { name: 'PostgreSQL', role: 'Database', icon: siPostgresql.path },
+  { name: 'MySQL', role: 'Database', icon: siMysql.path },
+  { name: 'Python', role: 'ML and data', icon: siPython.path },
+  { name: 'Figma', role: 'UI design', icon: siFigma.path },
 ] as const;
 
 export const softSkills = [

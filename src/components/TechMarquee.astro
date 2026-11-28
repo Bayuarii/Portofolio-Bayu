@@ -1,11 +1,22 @@
 ---
-import { techStack } from '@/data/site';
+import BrandIcon from './ui/BrandIcon.astro';
+import { stack } from '@/data/site';
 ---
 
 <!-- Salinan kedua (aria-hidden) untuk loop marquee -->
 <section aria-label="Tech stack" class="overflow-hidden bg-forest py-[22px]">
   <div class="flex w-max gap-14 text-lg font-semibold whitespace-nowrap text-lime" data-marquee>
-    <ul role="list" class="flex gap-14">{techStack.map((t) => <li>{t}</li>)}</ul>
-    <ul role="list" class="flex gap-14" aria-hidden="true">{techStack.map((t) => <li>{t}</li>)}</ul>
+    {
+      [false, true].map((copy) => (
+        <ul role="list" class="flex gap-14" aria-hidden={copy ? 'true' : undefined}>
+          {stack.map((t) => (
+            <li class="flex items-center gap-3">
+              <BrandIcon path={t.icon} size={22} />
+              {t.name}
+            </li>
+          ))}
+        </ul>
+      ))
+    }
   </div>
 </section>
