@@ -13,13 +13,17 @@ import Contact from '@/components/Contact.astro';
 import Footer from '@/components/Footer.astro';
 import FloatingAsk from '@/components/FloatingAsk.astro';
 import { getExperience, getProjects } from '@/lib/content';
-import { getOwnPublicRepoCount } from '@/lib/github';
+import { getRepoStats } from '@/lib/github';
 import { person } from '@/data/site';
 
 const projects = await getProjects();
 const experience = await getExperience();
-const repoCount = await getOwnPublicRepoCount(person.githubUser, person.publicReposFallback);
-const moreCount = Math.max(repoCount - projects.length, 0);
+// "+N more on GitHub" = repo publik yang belum tampil sebagai kartu (kartu tanpa `repo` tidak mengurangi).
+const { notShown: moreCount } = await getRepoStats(
+  person.githubUser,
+  projects.flatMap((p) => (p.repo ? [p.repo] : [])),
+  person.publicReposFallback,
+);
 ---
 
 <Base title="Putu Bayu Ari Pradnya | Web Developer & ML Engineer">

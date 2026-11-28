@@ -1,9 +1,9 @@
 ---
 import Icon from './ui/Icon.vue';
 import { person, stats } from '@/data/site';
-import { getOwnPublicRepoCount } from '@/lib/github';
+import { getRepoStats } from '@/lib/github';
 
-const repoCount = await getOwnPublicRepoCount(person.githubUser, person.publicReposFallback);
+const { total: repoCount } = await getRepoStats(person.githubUser, [], person.publicReposFallback);
 ---
 
 <div class="relative overflow-hidden">

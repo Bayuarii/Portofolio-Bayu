@@ -46,7 +46,7 @@ export const person = {
   whatsapp: whatsappNumber ? `https://wa.me/${whatsappNumber}` : null,
   githubUser: 'Bayuarii',
   // Cadangan bila GitHub API gagal saat build. Angka asli diambil otomatis (lib/github.ts).
-  publicReposFallback: 15,
+  publicReposFallback: 16,
 } as const;
 
 // Logo tombol kontak. LinkedIn & WhatsApp warna asli; GitHub ikut warna teks (hitamnya hilang di dark mode).

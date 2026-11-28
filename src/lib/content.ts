@@ -25,6 +25,7 @@ export async function getProjects(): Promise<ProjectCard[]> {
       summary: data.summary,
       stack: data.stack,
       link: data.link,
+      repo: data.repo,
       // Lebar 2x kartu (420px) untuk layar retina
       image:
         data.image && data.imageAlt

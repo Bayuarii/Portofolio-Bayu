@@ -6,6 +6,7 @@ summary: 'TODO: short description of this project.'
 link:
   href: https://website-by-bangunan.vercel.app
   label: Visit the site
+repo: https://github.com/Bayuarii/Website-ByBangunan
 ---
 
 ## What it does

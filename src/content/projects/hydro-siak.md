@@ -6,6 +6,7 @@ summary: An interactive map of palm oil expansion, peatland drainage and floodin
 link:
   href: https://hydro-siak.vercel.app
   label: Open the live map
+repo: https://github.com/Bayuarii/HYDRO-Siak
 ---
 
 ## What it does

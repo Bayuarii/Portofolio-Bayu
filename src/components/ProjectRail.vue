@@ -9,6 +9,8 @@ export interface ProjectCard {
   stack: string[];
   link?: { href: string; label: string };
   image?: { src: string; alt: string };
+  /** URL repo GitHub; dipakai untuk menghitung "+N more on GitHub". */
+  repo?: string;
 }
 
 defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>();
