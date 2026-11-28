@@ -44,7 +44,9 @@ export const person = {
   cv: '/cv/Putu-Bayu-CV.pdf', // TODO: file CV PDF belum ada di public/cv/
   // Dari PUBLIC_WHATSAPP_NUMBER (.env lokal + Environment Variables di Vercel). Kosong = tombol disembunyikan.
   whatsapp: whatsappNumber ? `https://wa.me/${whatsappNumber}` : null,
-  publicRepos: 14,
+  githubUser: 'Bayuarii',
+  // Cadangan bila GitHub API gagal saat build. Angka asli diambil otomatis (lib/github.ts).
+  publicReposFallback: 15,
 } as const;
 
 // Logo tombol kontak. LinkedIn & WhatsApp warna asli; GitHub ikut warna teks (hitamnya hilang di dark mode).
@@ -68,11 +70,12 @@ export const navLinks = [
 
 export const heroWords = ['intelligent', 'useful', 'scalable', 'human'] as const;
 
-export const stats = [
+/** Statistik About. Jumlah repo dihitung saat build dari GitHub (tanpa fork). */
+export const stats = (publicRepos: number) => [
   { value: '3+', label: 'years writing code' },
-  { value: String(person.publicRepos), label: 'public repositories' },
+  { value: String(publicRepos), label: 'public repositories' },
   { value: '2', label: 'medical vision models' },
-] as const;
+];
 
 export const whatIDo = [
   'Full-stack web development',

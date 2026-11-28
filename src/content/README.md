@@ -32,7 +32,8 @@ imageAlt: Halaman utama Nama Project          # wajib jika image diisi
 
 Body di bawah frontmatter tidak tampil di kartu, tapi dibaca chatbot. Tulis fakta saja; yang belum diketahui tandai `TODO:`.
 
-Angka "+N more on GitHub" dihitung otomatis: `publicRepos` di `src/data/site.ts` dikurangi jumlah project.
+Angka "+N more on GitHub" dihitung otomatis saat build: jumlah repo publik milikmu di GitHub (tanpa fork,
+`src/lib/github.ts`) dikurangi jumlah project di folder ini.
 
 ## Menambah screenshot
 

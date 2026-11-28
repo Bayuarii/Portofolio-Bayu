@@ -165,7 +165,10 @@ DATABASE_URL=
 TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
 PUBLIC_WHATSAPP_NUMBER=
+GITHUB_TOKEN=            # opsional, menaikkan batas GitHub API saat build
 ```
+Jumlah repo GitHub (tanpa fork) diambil saat build (`src/lib/github.ts`), cadangan `publicReposFallback` di `site.ts`.
+Build ulang harian lewat `.github/workflows/daily-rebuild.yml`, butuh secret `VERCEL_DEPLOY_HOOK_URL` di repo GitHub.
 Buat `.env.example` tanpa nilai. Pastikan `.env` ada di `.gitignore`.
 
 ## Konten yang masih placeholder

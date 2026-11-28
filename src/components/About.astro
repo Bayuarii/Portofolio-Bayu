@@ -1,6 +1,9 @@
 ---
 import Icon from './ui/Icon.vue';
-import { stats } from '@/data/site';
+import { person, stats } from '@/data/site';
+import { getOwnPublicRepoCount } from '@/lib/github';
+
+const repoCount = await getOwnPublicRepoCount(person.githubUser, person.publicReposFallback);
 ---
 
 <div class="relative overflow-hidden">
@@ -62,7 +65,7 @@ import { stats } from '@/data/site';
       </p>
       <dl class="mt-10 grid grid-cols-3 gap-3" data-stagger>
         {
-          stats.map((s) => (
+          stats(repoCount).map((s) => (
             <div class="flex flex-col-reverse rounded-[20px] border border-line bg-surface-2 p-4 sm:p-5">
               <dt class="mt-0.5 text-[13px] text-text-2 sm:text-sm">{s.label}</dt>
               <dd class="display m-0 text-[32px] leading-[1.1] text-accent-serif sm:text-[44px]">

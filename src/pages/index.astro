@@ -13,11 +13,13 @@ import Contact from '@/components/Contact.astro';
 import Footer from '@/components/Footer.astro';
 import FloatingAsk from '@/components/FloatingAsk.astro';
 import { getExperience, getProjects } from '@/lib/content';
+import { getOwnPublicRepoCount } from '@/lib/github';
 import { person } from '@/data/site';
 
 const projects = await getProjects();
 const experience = await getExperience();
-const moreCount = Math.max(person.publicRepos - projects.length, 0);
+const repoCount = await getOwnPublicRepoCount(person.githubUser, person.publicReposFallback);
+const moreCount = Math.max(repoCount - projects.length, 0);
 ---
 
 <Base title="Putu Bayu Ari Pradnya | Web Developer & ML Engineer">
