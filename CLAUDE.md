@@ -87,7 +87,7 @@ Transisi warna 300ms.
    Daftar tunggal di `stack` (`src/data/site.ts`), dipakai juga oleh kartu "Tools I reach for".
 4. About: teks outline raksasa "WEB DEVELOPER ML ENGINEER" bergerak di belakang. Foto hitam putih yang melayang,
    kotak deteksi "person 0.99", garis scan lime, lencana bulat berputar. Statistik: 3+ years writing code,
-   N public repositories (otomatis dari GitHub), 30+ campus projects.
+   N public repositories (otomatis dari GitHub), 50+ campus projects.
 5. Selected work: rel horizontal, kartu sama ukuran (420x560), bingkai mockup browser, scroll-snap.
    Tanpa pin dan tanpa membajak roda mouse: scroll vertikal selalu menggerakkan halaman (keputusan 2026-11-28).
    Rel digeser lewat tombol panah kiri/kanan di samping judul, swipe horizontal (touchpad/HP), atau keyboard.
