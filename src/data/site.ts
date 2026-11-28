@@ -74,7 +74,6 @@ export const heroWords = ['intelligent', 'useful', 'scalable', 'human'] as const
 export const stats = (publicRepos: number) => [
   { value: '3+', label: 'years writing code' },
   { value: String(publicRepos), label: 'public repositories' },
-  { value: '2', label: 'medical vision models' },
 ];
 
 export const whatIDo = [
