@@ -1,0 +1,15 @@
+# dependencies & build
+node_modules/
+dist/
+.astro/
+.vercel/
+
+# env (jangan pernah commit secret)
+.env
+.env.*
+!.env.example
+
+# logs & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db

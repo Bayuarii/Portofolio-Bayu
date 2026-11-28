@@ -1,0 +1,48 @@
+---
+import '@/styles/global.css';
+import { THEME_STORAGE_KEY } from '@/lib/theme';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Putu Bayu Ari Pradnya, web developer and machine learning engineer in Surabaya.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Pasang tema sebelum paint agar tidak berkedip. Harus inline & sinkron. -->
+    <script is:inline define:vars={{ key: THEME_STORAGE_KEY }}>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem(key);
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        var root = document.documentElement;
+        root.dataset.theme = theme;
+        // Transisi warna baru aktif setelah paint pertama, supaya load awal tidak "memudar".
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            root.classList.add('theme-ready');
+          });
+        });
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh overflow-x-clip bg-bg text-text">
+    <slot />
+  </body>
+</html>

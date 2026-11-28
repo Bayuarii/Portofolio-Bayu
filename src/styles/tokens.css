@@ -1,0 +1,53 @@
+/* Design tokens. Sumber: CLAUDE.md + warna turunan dari design/Main*.dc.html */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f2f5ef;
+  --surface-2: #ffffff;
+  --line: #dce5d4;
+  --text: #273338;
+  --text-2: #52605a;
+  --label: #618764;
+  --accent-serif: #2b5748;
+  --forest: #2b5748;
+  --lime: #d3f36b;
+  --sage: #9cb080;
+  --btn-bg: #2b5748;
+  --btn-text: #ffffff;
+
+  /* turunan dari mockup */
+  --grid-line: #eef3ea;
+  --nav-bg: rgb(255 255 255 / 0.9);
+  --outline-stroke: #2b5748;
+  --hover-border: #9cb080;
+  --switch-track: #eef3ea;
+  --switch-knob: #ffffff;
+  --switch-knob-icon: #2b5748;
+  --switch-idle-icon: #9cb080;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121a1c;
+  --surface: #202c2f;
+  --surface-2: #1a2427;
+  --line: #2c3a3c;
+  --text: #eaf0e6;
+  --text-2: #a7b4ac;
+  --label: #9cb080;
+  --accent-serif: #9cb080;
+  --forest: #2b5748;
+  --lime: #d3f36b;
+  --sage: #9cb080;
+  --btn-bg: #d3f36b;
+  --btn-text: #273338;
+
+  --grid-line: #1b2528;
+  --nav-bg: rgb(22 31 34 / 0.88);
+  --outline-stroke: #9cb080;
+  --hover-border: #d3f36b;
+  --switch-track: #202c2f;
+  --switch-knob: #d3f36b;
+  --switch-knob-icon: #273338;
+  --switch-idle-icon: #6f8077;
+}

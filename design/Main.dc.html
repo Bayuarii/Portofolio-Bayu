@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Putu Bayu — homepage v4</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#273338}a:hover{color:#2B5748}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes wd{from{opacity:0;transform:translateY(55%)}to{opacity:1;transform:none}}
+@keyframes fillin{from{color:transparent}to{color:#2B5748}}
+@keyframes blink{50%{opacity:0}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(211,243,107,.7)}100%{box-shadow:0 0 0 10px rgba(211,243,107,0)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes slide{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-30px,20px) rotate(3deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes scan{0%{top:12%}50%{top:82%}100%{top:12%}}
+@keyframes dots{to{background-position:48px 48px}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.7);opacity:.3}}
+@keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+@keyframes type{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes focus{0%,100%{opacity:.3}35%,65%{opacity:1}}
+@keyframes dotk{0%,100%{background:#FFFFFF;color:#618764;border-color:#DCE5D4}35%,65%{background:#2B5748;color:#FFFFFF;border-color:#2B5748}}
+@keyframes cardin{from{opacity:.35;transform:scale(.9)}to{opacity:1;transform:none}}
+.u{opacity:0;animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.ol{color:transparent;-webkit-text-stroke:1.5px #2B5748;animation:fillin 1.2s ease 1.4s forwards}
+.lift{transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s}.lift:hover{transform:translateY(-8px);border-color:#9CB080}
+.grid{background-image:linear-gradient(#EEF3EA 1px,transparent 1px),linear-gradient(90deg,#EEF3EA 1px,transparent 1px);background-size:64px 64px}
+.d{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-0.03em;text-transform:uppercase}
+.s{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0}
+.big{font-weight:800;font-size:230px;line-height:1;letter-spacing:-0.04em;color:transparent;-webkit-text-stroke:1.5px #DCE5D4;white-space:nowrap}
+.w{display:inline-block}
+.kn{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.sw:hover .kn{transform:translateX(26px)}
+.chip{padding:10px 18px;background:#FFFFFF;border:1px solid #DCE5D4;border-radius:999px;font-weight:500}
+.tool{display:flex;align-items:center;gap:12px;padding:14px 18px 14px 14px;background:#FFFFFF;border:1px solid #DCE5D4;border-radius:18px}
+.mono{width:40px;height:40px;border-radius:12px;background:#2B5748;color:#D3F36B;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.bg{position:absolute;pointer-events:none;z-index:0}
+.track{scrollbar-width:thin;scrollbar-color:#9CB080 transparent}
+.ln{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 3s ease forwards}
+.nd{transform-box:fill-box;transform-origin:center;animation:pulse 3.2s ease-in-out infinite}
+@supports (animation-timeline: view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 28%}.w{animation:wd linear both;animation-timeline:view()}.tl{animation:focus linear both;animation-timeline:view()}.tl .dot{animation:dotk linear both;animation-timeline:view()}.pc{animation:cardin linear both;animation-timeline:view(inline);animation-range:entry 0% cover 45%}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; background: #FFFFFF; color: #273338; font-family: 'Inter Tight', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: clip">
+
+<nav aria-label="Main" style="position: sticky; top: 16px; z-index: 5; display: flex; justify-content: center; padding: 16px 16px 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 6px; background: rgba(255,255,255,.9); border: 1px solid #DCE5D4; border-radius: 999px; backdrop-filter: blur(8px); font-size: 14px; font-weight: 500">
+<a href="#about" style="text-decoration: none; padding: 10px 16px">About</a>
+<a href="#work" style="text-decoration: none; padding: 10px 16px">Work</a>
+<a href="#skills" style="text-decoration: none; padding: 10px 16px">Skills</a>
+<a href="#journey" style="text-decoration: none; padding: 10px 16px">Experience</a>
+<a href="#ask" style="text-decoration: none; padding: 10px 16px">Ask Bayu</a>
+<a href="#cv" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border: 1px solid #2B5748; border-radius: 999px; margin-left: 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>CV</a>
+<a href="Main-dark.dc.html" class="sw" aria-label="Switch to dark mode" title="Switch to dark mode" style="text-decoration: none; position: relative; display: inline-flex; align-items: center; width: 66px; height: 38px; padding: 4px; box-sizing: border-box; border-radius: 999px; background: #EEF3EA; border: 1px solid #DCE5D4; margin-left: 4px"><span aria-hidden="true" style="position: absolute; right: 10px; top: 10px; color: #9CB080; display: flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></span><span class="kn" style="position: relative; width: 28px; height: 28px; border-radius: 50%; background: #FFFFFF; border: 1px solid #DCE5D4; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #2B5748"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></span></a>
+<a href="#contact" style="text-decoration: none; padding: 10px 18px; background: #2B5748; color: #FFFFFF; border-radius: 999px; margin-left: 4px">Let's talk</a>
+</div>
+</nav>
+
+<section class="grid" style="position: relative; padding: 140px 32px 96px; margin-top: -60px; text-align: center; overflow: hidden">
+<svg class="bg" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="inset: 0; width: 100%; height: 100%">
+<g stroke="#C9DAB9" stroke-width="1.4" fill="none">
+<path class="ln" d="M80 220 L260 150 L380 300 L200 430 Z" style="animation-delay: .3s"></path>
+<path class="ln" d="M200 430 L140 660 L330 760" style="animation-delay: .7s"></path>
+<path class="ln" d="M1360 200 L1180 140 L1070 290 L1250 420 Z" style="animation-delay: .5s"></path>
+<path class="ln" d="M1250 420 L1320 650 L1120 770" style="animation-delay: .9s"></path>
+</g>
+<g fill="#9CB080">
+<circle class="nd" cx="80" cy="220" r="5"></circle><circle class="nd" cx="260" cy="150" r="4" style="animation-delay: .6s"></circle><circle class="nd" cx="380" cy="300" r="9" fill="#D3F36B" stroke="#2B5748" stroke-width="2" style="animation-delay: 1.1s"></circle><circle class="nd" cx="200" cy="430" r="5" style="animation-delay: .3s"></circle><circle class="nd" cx="140" cy="660" r="4" style="animation-delay: 1.4s"></circle><circle class="nd" cx="330" cy="760" r="5" style="animation-delay: .8s"></circle>
+<circle class="nd" cx="1360" cy="200" r="5" style="animation-delay: .2s"></circle><circle class="nd" cx="1180" cy="140" r="4" style="animation-delay: 1s"></circle><circle class="nd" cx="1070" cy="290" r="9" fill="#D3F36B" stroke="#2B5748" stroke-width="2" style="animation-delay: .5s"></circle><circle class="nd" cx="1250" cy="420" r="5" style="animation-delay: 1.3s"></circle><circle class="nd" cx="1320" cy="650" r="4" style="animation-delay: .4s"></circle><circle class="nd" cx="1120" cy="770" r="5" style="animation-delay: .9s"></circle>
+</g>
+</svg>
+<div style="position: relative; z-index: 1">
+<p class="u" style="display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 8px 18px 8px 14px; border-radius: 999px; background: #2B5748; font-size: 14px; font-weight: 500; color: #FFFFFF; animation-delay: .1s"><span style="width: 8px; height: 8px; border-radius: 50%; background: #D3F36B; animation: ping 1.6s infinite"></span>Putu Bayu Ari Pradnya</p>
+<h1 style="margin: 36px 0 0; font-weight: 700">
+<span class="d ol" style="display: block; font-size: 112px; line-height: 1">Building</span>
+<span style="display: flex; align-items: center; justify-content: center; gap: 28px; margin: 6px 0">
+<span style="width: 96px; height: 2px; background: #9CB080"></span>
+<span class="s" style="font-size: 120px; line-height: 1.05; color: #273338; min-width: 520px; background: #D3F36B; padding: 0 40px 8px; border-radius: 999px">{{word}}<span style="color: #2B5748; font-style: normal; animation: blink 1s step-end infinite">|</span></span>
+<span style="width: 96px; height: 2px; background: #9CB080"></span>
+</span>
+<span class="d u" style="display: block; font-size: 112px; line-height: 1; animation-delay: .6s">Web &amp; ML products</span>
+</h1>
+<div class="u" style="max-width: 1100px; margin: 64px auto 0; padding: 22px 24px 22px 32px; border: 1px solid #DCE5D4; border-radius: 28px; background: rgba(242,245,239,.92); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; text-align: left; animation-delay: 1s">
+<p style="margin: 0; color: #52605A; font-size: 16px; line-height: 1.5">Web developer and machine learning engineer.<br>Informatics student at <strong style="color: #273338">UPN "Veteran" Jawa Timur</strong>, Surabaya.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#work" style="text-decoration: none; padding: 14px 24px; background: #2B5748; color: #FFFFFF; border-radius: 999px; font-weight: 600">See my work</a>
+<a href="#cv" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border: 1px solid #273338; border-radius: 999px; font-weight: 600; background: #FFFFFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download CV</a>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Tech stack" style="background: #2B5748; overflow: hidden; padding: 22px 0">
+<div style="display: flex; width: max-content; gap: 56px; font-size: 18px; font-weight: 600; color: #D3F36B; animation: marq 32s linear infinite; white-space: nowrap">
+<span>Laravel</span><span>Vue</span><span>TypeScript</span><span>PostgreSQL</span><span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>OpenCV</span><span>LangGraph</span>
+<span>Laravel</span><span>Vue</span><span>TypeScript</span><span>PostgreSQL</span><span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>OpenCV</span><span>LangGraph</span>
+</div>
+</section>
+
+<div style="position: relative; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); z-index: 0; pointer-events: none">
+<div class="big" style="display: flex; gap: 80px; width: max-content; animation: marq 45s linear infinite"><span>WEB DEVELOPER</span><span>ML ENGINEER</span><span>WEB DEVELOPER</span><span>ML ENGINEER</span></div>
+</div>
+<section id="about" style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0; position: relative; animation: float 6s ease-in-out infinite">
+<div style="position: relative; height: 520px; border-radius: 28px; background: #E4ECDD; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #2B5748">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+<span style="font-size: 13px">[Foto kamu, hitam putih]</span>
+<div aria-hidden="true" style="position: absolute; left: 18%; right: 18%; top: 14%; height: 52%; border: 2px solid #D3F36B; border-radius: 10px"></div>
+<span aria-hidden="true" style="position: absolute; left: 18%; top: calc(14% - 28px); background: #D3F36B; color: #273338; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px">person 0.99</span>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; height: 2px; background: #D3F36B; opacity: .8; animation: scan 4s ease-in-out infinite"></div>
+</div>
+<svg aria-hidden="true" viewBox="0 0 120 120" style="position: absolute; right: -28px; bottom: -28px; width: 132px; height: 132px; animation: spin 18s linear infinite">
+<circle cx="60" cy="60" r="58" fill="#2B5748"></circle>
+<defs><path id="circ" d="M60 60 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0"></path></defs>
+<text fill="#D3F36B" font-size="11" font-weight="600" letter-spacing="2"><textPath href="#circ">WEB DEVELOPER   ML ENGINEER   </textPath></text>
+<circle cx="60" cy="60" r="6" fill="#D3F36B"></circle>
+</svg>
+</div>
+<div style="flex: 999 1 520px; min-width: 0">
+<h2 style="margin: 0; font-weight: 700"><span class="s w" style="display: block; font-size: 72px; line-height: 1; color: #2B5748; animation-range: entry 0% cover 25%">Turning research</span><span class="d w" style="display: block; font-size: 72px; line-height: 1; animation-range: entry 10% cover 35%">into products.</span></h2>
+<p class="rv" style="margin: 28px 0 0; font-size: 18px; color: #52605A; max-width: 560px; background: rgba(255,255,255,.85)">I like the moment a model leaves the notebook and turns into something people can click. Most days that means Laravel and Vue on one screen, and a CNN training on medical images on the other.</p>
+<div class="rv" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 40px">
+<div style="background: #FFFFFF; border: 1px solid #DCE5D4; border-radius: 20px; padding: 20px"><p class="d" style="margin: 0; font-size: 44px; line-height: 1.1; color: #2B5748">3+</p><p style="margin: 2px 0 0; font-size: 14px; color: #52605A">years writing code</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE5D4; border-radius: 20px; padding: 20px"><p class="d" style="margin: 0; font-size: 44px; line-height: 1.1; color: #2B5748">14</p><p style="margin: 2px 0 0; font-size: 14px; color: #52605A">public repositories</p></div>
+<div style="background: #FFFFFF; border: 1px solid #DCE5D4; border-radius: 20px; padding: 20px"><p class="d" style="margin: 0; font-size: 44px; line-height: 1.1; color: #2B5748">2</p><p style="margin: 2px 0 0; font-size: 14px; color: #52605A">medical vision models</p></div>
+</div>
+</div>
+</section>
+</div>
+
+<section id="work" style="padding: 40px 0 120px">
+<div style="max-width: 1200px; margin: 0 auto 40px; padding: 0 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0; font-weight: 700"><span class="d w" style="font-size: 72px; line-height: 1; animation-range: entry 0% cover 25%">Selected</span> <span class="s w" style="font-size: 80px; line-height: 1; color: #2B5748; animation-range: entry 8% cover 33%">work</span></h2>
+<p style="margin: 0; display: flex; align-items: center; gap: 10px; color: #52605A; font-weight: 500">Scroll sideways<svg width="40" height="14" viewBox="0 0 40 14" fill="none" stroke="#2B5748" stroke-width="2" aria-hidden="true" style="animation: float 2s ease-in-out infinite"><path d="M0 7h36M30 1l6 6-6 6"></path></svg></p>
+</div>
+<div class="track" style="display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px max(32px, calc((100% - 1136px) / 2)) 28px">
+
+<article class="pc lift" style="flex: 0 0 420px; height: 560px; scroll-snap-align: start; border: 1px solid #DCE5D4; border-radius: 28px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column">
+<div style="height: 300px; background: #2B5748; padding: 24px 24px 0; box-sizing: border-box"><div style="height: 100%; background: #FFFFFF; border-radius: 12px 12px 0 0; overflow: hidden"><div style="height: 26px; background: #EEF3EA; display: flex; align-items: center; gap: 6px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span></div><div style="height: calc(100% - 26px); display: flex; align-items: center; justify-content: center; color: #618764; font-size: 13px">[Screenshot MELORA]</div></div></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 8px; flex: 1"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #618764">Machine learning, LLM agent</p><h3 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">MELORA</h3><p style="margin: 0; color: #52605A">Music and film recommender. A Random Forest guesses a song's mood, and a Gemini agent with LangGraph tools talks you through it.</p><p style="margin: auto 0 0; font-size: 13px; color: #273338; font-weight: 500">Streamlit, scikit-learn, LangGraph, Gemini</p></div>
+</article>
+
+<article class="pc lift" style="flex: 0 0 420px; height: 560px; scroll-snap-align: start; border: 1px solid #DCE5D4; border-radius: 28px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column">
+<div style="height: 300px; background: #2B5748; padding: 24px 24px 0; box-sizing: border-box"><div style="height: 100%; background: #FFFFFF; border-radius: 12px 12px 0 0; overflow: hidden"><div style="height: 26px; background: #EEF3EA; display: flex; align-items: center; gap: 6px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span></div><div style="height: calc(100% - 26px); display: flex; align-items: center; justify-content: center; color: #618764; font-size: 13px">[Screenshot PromptLab]</div></div></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 8px; flex: 1"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #618764">Web app</p><h3 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">PromptLab</h3><p style="margin: 0; color: #52605A">A personal library for AI prompts, with tags, favorites and usage counts behind token auth.</p><p style="margin: auto 0 0; font-size: 13px; color: #273338; font-weight: 500">Laravel 12, Vue 3, PostgreSQL</p></div>
+</article>
+
+<article class="pc lift" style="flex: 0 0 420px; height: 560px; scroll-snap-align: start; border: 1px solid #DCE5D4; border-radius: 28px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column">
+<div style="height: 300px; background: #2B5748; padding: 24px 24px 0; box-sizing: border-box"><div style="height: 100%; background: #FFFFFF; border-radius: 12px 12px 0 0; overflow: hidden"><div style="height: 26px; background: #EEF3EA; display: flex; align-items: center; gap: 6px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span></div><div style="height: calc(100% - 26px); display: flex; align-items: center; justify-content: center; color: #618764; font-size: 13px">[Screenshot peta HYDRO-Siak]</div></div></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 8px; flex: 1"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #618764">Web GIS, team project</p><h3 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">HYDRO-Siak</h3><p style="margin: 0; color: #52605A">An interactive map of palm oil expansion, peatland drainage and flooding in Siak, 2004 against 2024.</p><a href="https://hydro-siak.vercel.app" style="margin-top: auto; font-size: 14px; font-weight: 600">Open the live map</a></div>
+</article>
+
+<article class="pc lift" style="flex: 0 0 420px; height: 560px; scroll-snap-align: start; border: 1px solid #DCE5D4; border-radius: 28px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column">
+<div style="height: 300px; background: #2B5748; padding: 24px 24px 0; box-sizing: border-box"><div style="height: 100%; background: #FFFFFF; border-radius: 12px 12px 0 0; overflow: hidden"><div style="height: 26px; background: #EEF3EA; display: flex; align-items: center; gap: 6px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span></div><div style="height: calc(100% - 26px); display: flex; align-items: center; justify-content: center; color: #618764; font-size: 13px">[Grafik hasil sentimen]</div></div></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 8px; flex: 1"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #618764">NLP, classic ML</p><h3 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">Twitter sentiment analysis</h3><p style="margin: 0; color: #52605A">Classifying tweet sentiment with a Support Vector Machine. [Topik dan hasil akurasi]</p><p style="margin: auto 0 0; font-size: 13px; color: #273338; font-weight: 500">Python, scikit-learn, SVM</p></div>
+</article>
+
+<article class="pc lift" style="flex: 0 0 420px; height: 560px; scroll-snap-align: start; border: 1px solid #DCE5D4; border-radius: 28px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column">
+<div style="height: 300px; background: #2B5748; padding: 24px 24px 0; box-sizing: border-box"><div style="height: 100%; background: #FFFFFF; border-radius: 12px 12px 0 0; overflow: hidden"><div style="height: 26px; background: #EEF3EA; display: flex; align-items: center; gap: 6px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span></div><div style="height: calc(100% - 26px); display: flex; align-items: center; justify-content: center; color: #618764; font-size: 13px">[Screenshot ByBangunan]</div></div></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 8px; flex: 1"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #618764">Website</p><h3 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">ByBangunan</h3><p style="margin: 0; color: #52605A">[Deskripsi singkat project ini]</p><a href="https://website-by-bangunan.vercel.app" style="margin-top: auto; font-size: 14px; font-weight: 600">Visit the site</a></div>
+</article>
+
+<article class="pc lift" style="flex: 0 0 420px; height: 560px; scroll-snap-align: start; border: 1px solid #DCE5D4; border-radius: 28px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column">
+<div style="height: 300px; background: #2B5748; padding: 24px 24px 0; box-sizing: border-box"><div style="height: 100%; background: #FFFFFF; border-radius: 12px 12px 0 0; overflow: hidden"><div style="height: 26px; background: #EEF3EA; display: flex; align-items: center; gap: 6px; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #C9DAB9"></span></div><div style="height: calc(100% - 26px); display: flex; align-items: center; justify-content: center; color: #618764; font-size: 13px">[Screenshot Cahaya Laundry]</div></div></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 8px; flex: 1"><p style="margin: 0; font-size: 13px; font-weight: 600; color: #618764">Web app</p><h3 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em">Cahaya Laundry</h3><p style="margin: 0; color: #52605A">A CRUD web app for a laundry business. [Fitur utama]</p><p style="margin: auto 0 0; font-size: 13px; color: #273338; font-weight: 500">PHP, MySQL</p></div>
+</article>
+
+<a href="https://github.com/Bayuarii" class="pc" style="flex: 0 0 280px; height: 560px; scroll-snap-align: start; border-radius: 28px; background: #F2F5EF; border: 1px dashed #9CB080; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-decoration: none; text-align: center; padding: 24px; box-sizing: border-box"><span class="s" style="font-size: 56px; line-height: 1; color: #2B5748">+8</span><span style="font-weight: 600">More on GitHub</span></a>
+</div>
+</section>
+
+<section id="skills" style="position: relative; padding: 40px 32px 120px; overflow: hidden">
+<svg class="bg" aria-hidden="true" viewBox="0 0 1200 800" style="right: -200px; top: 0; width: 1100px; height: 760px; animation: drift 26s ease-in-out infinite">
+<g fill="none" stroke="#E3EBDB" stroke-width="1.5">
+<path d="M600 140c160 0 300 90 320 230s-90 280-260 290-330-60-360-200 140-320 300-320z"></path>
+<path d="M600 200c130 0 240 70 256 180s-70 220-208 228-264-48-288-160 112-248 240-248z"></path>
+<path d="M600 260c100 0 180 54 192 136s-54 164-156 170-198-36-216-120 84-186 180-186z"></path>
+<path d="M600 320c70 0 120 38 128 92s-36 108-104 112-132-24-144-80 56-124 120-124z"></path>
+<path d="M600 380c36 0 62 20 66 48s-18 56-54 58-68-12-74-42 28-64 62-64z"></path>
+<path d="M140 620c120-60 260-40 330 30s40 140-60 150-280-40-300-100 -30-60 30-80z"></path>
+<path d="M190 640c90-40 190-26 240 24s28 98-42 106-200-28-214-72 -22-42 16-58z"></path>
+</g>
+</svg>
+<div style="position: relative; z-index: 1; max-width: 1136px; margin: 0 auto">
+<h2 style="margin: 0 0 48px; font-weight: 700"><span class="d w" style="font-size: 72px; line-height: 1; animation-range: entry 0% cover 25%">Skills &amp;</span> <span class="s w" style="font-size: 80px; line-height: 1; color: #2B5748; animation-range: entry 8% cover 33%">expertise</span></h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div class="rv" style="grid-column: span 2; background: rgba(242,245,239,.92); border: 1px solid #DCE5D4; border-radius: 28px; padding: 32px">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; color: #52605A">What I do</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><span class="chip">Full-stack web development</span><span class="chip">Machine learning</span><span class="chip">Medical image analysis</span><span class="chip">LLM chatbots and agents</span><span class="chip">Data analysis</span></div>
+</div>
+<div class="rv" style="background: #2B5748; color: #FFFFFF; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
+<p class="s" style="margin: 0; font-size: 96px; line-height: 1; color: #D3F36B">3+</p>
+<p style="margin: 8px 0 0; font-size: 17px; font-weight: 500">years of programming</p>
+</div>
+<div class="rv" style="grid-column: span 3; background: rgba(242,245,239,.92); border: 1px solid #DCE5D4; border-radius: 28px; padding: 32px 0; overflow: hidden">
+<p style="margin: 0 32px 20px; font-size: 14px; font-weight: 600; color: #52605A">Tools I reach for</p>
+<div style="display: flex; gap: 12px; width: max-content; animation: marq 40s linear infinite">
+<span class="tool"><span class="mono">La</span><span><span style="display: block; font-weight: 600; line-height: 1.2">Laravel</span><span style="font-size: 13px; color: #52605A">Backend</span></span></span>
+<span class="tool"><span class="mono">Vu</span><span><span style="display: block; font-weight: 600; line-height: 1.2">Vue</span><span style="font-size: 13px; color: #52605A">Frontend</span></span></span>
+<span class="tool"><span class="mono">Tw</span><span><span style="display: block; font-weight: 600; line-height: 1.2">Tailwind CSS</span><span style="font-size: 13px; color: #52605A">Styling</span></span></span>
+<span class="tool"><span class="mono">Pg</span><span><span style="display: block; font-weight: 600; line-height: 1.2">PostgreSQL</span><span style="font-size: 13px; color: #52605A">Database</span></span></span>
+<span class="tool"><span class="mono">Py</span><span><span style="display: block; font-weight: 600; line-height: 1.2">Python</span><span style="font-size: 13px; color: #52605A">ML and data</span></span></span>
+<span class="tool"><span class="mono">Pt</span><span><span style="display: block; font-weight: 600; line-height: 1.2">PyTorch</span><span style="font-size: 13px; color: #52605A">Deep learning</span></span></span>
+<span class="tool"><span class="mono">Tf</span><span><span style="display: block; font-weight: 600; line-height: 1.2">TensorFlow</span><span style="font-size: 13px; color: #52605A">Deep learning</span></span></span>
+<span class="tool"><span class="mono">Cv</span><span><span style="display: block; font-weight: 600; line-height: 1.2">OpenCV</span><span style="font-size: 13px; color: #52605A">Image processing</span></span></span>
+<span class="tool"><span class="mono">Sk</span><span><span style="display: block; font-weight: 600; line-height: 1.2">scikit-learn</span><span style="font-size: 13px; color: #52605A">Classic ML</span></span></span>
+<span class="tool"><span class="mono">Fg</span><span><span style="display: block; font-weight: 600; line-height: 1.2">Figma</span><span style="font-size: 13px; color: #52605A">UI design</span></span></span>
+<span class="tool"><span class="mono">La</span><span><span style="display: block; font-weight: 600; line-height: 1.2">Laravel</span><span style="font-size: 13px; color: #52605A">Backend</span></span></span>
+<span class="tool"><span class="mono">Vu</span><span><span style="display: block; font-weight: 600; line-height: 1.2">Vue</span><span style="font-size: 13px; color: #52605A">Frontend</span></span></span>
+<span class="tool"><span class="mono">Tw</span><span><span style="display: block; font-weight: 600; line-height: 1.2">Tailwind CSS</span><span style="font-size: 13px; color: #52605A">Styling</span></span></span>
+<span class="tool"><span class="mono">Pg</span><span><span style="display: block; font-weight: 600; line-height: 1.2">PostgreSQL</span><span style="font-size: 13px; color: #52605A">Database</span></span></span>
+<span class="tool"><span class="mono">Py</span><span><span style="display: block; font-weight: 600; line-height: 1.2">Python</span><span style="font-size: 13px; color: #52605A">ML and data</span></span></span>
+<span class="tool"><span class="mono">Pt</span><span><span style="display: block; font-weight: 600; line-height: 1.2">PyTorch</span><span style="font-size: 13px; color: #52605A">Deep learning</span></span></span>
+<span class="tool"><span class="mono">Tf</span><span><span style="display: block; font-weight: 600; line-height: 1.2">TensorFlow</span><span style="font-size: 13px; color: #52605A">Deep learning</span></span></span>
+<span class="tool"><span class="mono">Cv</span><span><span style="display: block; font-weight: 600; line-height: 1.2">OpenCV</span><span style="font-size: 13px; color: #52605A">Image processing</span></span></span>
+<span class="tool"><span class="mono">Sk</span><span><span style="display: block; font-weight: 600; line-height: 1.2">scikit-learn</span><span style="font-size: 13px; color: #52605A">Classic ML</span></span></span>
+<span class="tool"><span class="mono">Fg</span><span><span style="display: block; font-weight: 600; line-height: 1.2">Figma</span><span style="font-size: 13px; color: #52605A">UI design</span></span></span>
+</div>
+</div>
+<div class="rv" style="grid-column: span 3; background: rgba(242,245,239,.92); border: 1px solid #DCE5D4; border-radius: 28px; padding: 32px">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 600; color: #52605A">How I work with people</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><span class="chip">Leadership</span><span class="chip">Research writing</span><span class="chip">Teamwork</span><span class="chip">Project management</span><span class="chip">Problem solving</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="now" style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 120px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px">
+<h2 style="margin: 0; font-weight: 700"><span class="d w" style="font-size: 72px; line-height: 1; animation-range: entry 0% cover 25%">Still in</span> <span class="d w" style="font-size: 72px; line-height: 1; animation-range: entry 6% cover 31%">the</span> <span class="s w" style="font-size: 80px; line-height: 1; color: #2B5748; animation-range: entry 12% cover 37%">oven</span></h2>
+<p style="margin: 0; max-width: 340px; color: #52605A">Things I'm building right now. Half-baked on purpose, so check back soon.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<article class="rv lift" style="background: #2B5748; color: #FFFFFF; border: 1px solid #2B5748; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 6px 12px; background: #D3F36B; color: #273338; border-radius: 999px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation: spin 1.2s linear infinite" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9"></path></svg>Training</span><span style="font-size: 13px; color: #C9D8C2">Thesis</span></div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Diabetic retinopathy grading</h3>
+<p style="margin: 0; color: #C9D8C2; font-size: 15px">DenseNet121 with CORAL and class-balanced loss, grading severity on fundus images.</p>
+<div style="height: 6px; background: #3D6A5A; border-radius: 999px; overflow: hidden; margin-top: auto"><div style="width: 40%; height: 100%; background: #D3F36B; border-radius: 999px; animation: slide 1.8s ease-in-out infinite"></div></div>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #23493C; color: #D3F36B; padding: 10px 14px; border-radius: 12px">$ python train.py --model densenet121<span style="animation: blink 1s step-end infinite">▌</span></p>
+</article>
+<article class="rv lift" style="background: #2B5748; color: #FFFFFF; border: 1px solid #2B5748; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 6px 12px; background: #D3F36B; color: #273338; border-radius: 999px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation: spin 1.2s linear infinite" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9"></path></svg>Writing</span><span style="font-size: 13px; color: #C9D8C2">Journal article</span></div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Brain tumor segmentation</h3>
+<p style="margin: 0; color: #C9D8C2; font-size: 15px">Attention U-Net with adaptive contrast enhancement on MRI scans.</p>
+<div style="height: 6px; background: #3D6A5A; border-radius: 999px; overflow: hidden; margin-top: auto"><div style="width: 40%; height: 100%; background: #D3F36B; border-radius: 999px; animation: slide 2.2s ease-in-out infinite"></div></div>
+<p style="margin: 0; font-size: 13px; font-weight: 500; background: #23493C; color: #D3F36B; padding: 10px 14px; border-radius: 12px">A browser demo unlocks when the model is done.</p>
+</article>
+<article class="rv lift" style="background: #2B5748; color: #FFFFFF; border: 1px solid #2B5748; border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 6px 12px; background: #D3F36B; color: #273338; border-radius: 999px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation: spin 1.2s linear infinite" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9"></path></svg>Building</span><span style="font-size: 13px; color: #C9D8C2">You're on it</span></div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">This website</h3>
+<p style="margin: 0; color: #C9D8C2; font-size: 15px">Yes, the page you're reading. Astro, Vue and an assistant that knows my work.</p>
+<div style="height: 6px; background: #3D6A5A; border-radius: 999px; overflow: hidden; margin-top: auto"><div style="width: 40%; height: 100%; background: #D3F36B; border-radius: 999px; animation: slide 1.5s ease-in-out infinite"></div></div>
+<p style="margin: 0; font-size: 13px; font-weight: 500; background: #23493C; color: #D3F36B; padding: 10px 14px; border-radius: 12px">Found a bug? You get credit in the changelog.</p>
+</article>
+</div>
+</section>
+
+<section id="journey" style="position: relative; padding: 40px 32px 140px; overflow: hidden">
+<div class="bg" aria-hidden="true" style="inset: 0; background-image: radial-gradient(#DCE5D4 1.4px, transparent 1.4px); background-size: 24px 24px; animation: dots 6s linear infinite; opacity: .7"></div>
+<div style="position: relative; z-index: 1; max-width: 1136px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 0 1 380px; min-width: 0">
+<h2 class="s" style="margin: 0; font-size: clamp(56px, 6vw, 88px); line-height: 1; color: #273338; overflow-wrap: anywhere"><span class="w" style="animation-range: entry 0% cover 30%">Experience</span></h2>
+<p style="margin: 16px 0 0; color: #52605A; max-width: 300px; background: rgba(255,255,255,.85)">Campus, research and the work in between. Scroll inside the list, each one comes into focus.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; position: relative; background: #FFFFFF; border: 1px solid #DCE5D4; border-radius: 28px; padding: 0 12px 0 36px">
+<div class="track" style="height: 480px; overflow-y: auto; position: relative; padding: 40px 24px 40px 0; box-sizing: border-box; scroll-snap-type: y proximity; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent)">
+
+<article class="tl" style="display: flex; gap: 24px; padding: 24px 0; border-bottom: 1px dashed #DCE5D4; scroll-snap-align: center">
+<span class="dot" style="flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #2B5748; background: #2B5748; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; box-sizing: border-box">1</span>
+<div style="flex: 1; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center"><p style="margin: 0; font-size: 15px; font-weight: 600; color: #618764">UPN "Veteran" Jawa Timur</p><span style="font-size: 13px; font-weight: 500; padding: 4px 12px; border: 1px solid #DCE5D4; border-radius: 999px">[Tahun] – now</span></div><h3 style="margin: 4px 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Informatics student</h3><p style="margin: 0; color: #52605A">Thesis on deep learning for diabetic retinopathy.</p></div>
+</article>
+<article class="tl" style="display: flex; gap: 24px; padding: 24px 0; border-bottom: 1px dashed #DCE5D4; scroll-snap-align: center">
+<span class="dot" style="flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #DCE5D4; background: #FFFFFF; color: #618764; display: flex; align-items: center; justify-content: center; font-weight: 700; box-sizing: border-box">2</span>
+<div style="flex: 1; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center"><p style="margin: 0; font-size: 15px; font-weight: 600; color: #618764">[Nama organisasi kampus]</p><span style="font-size: 13px; font-weight: 500; padding: 4px 12px; border: 1px solid #DCE5D4; border-radius: 999px">[Tahun]</span></div><h3 style="margin: 4px 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">President</h3><p style="margin: 0; color: #52605A">[Satu pencapaian dari LinkedIn]</p></div>
+</article>
+<article class="tl" style="display: flex; gap: 24px; padding: 24px 0; border-bottom: 1px dashed #DCE5D4; scroll-snap-align: center">
+<span class="dot" style="flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #DCE5D4; background: #FFFFFF; color: #618764; display: flex; align-items: center; justify-content: center; font-weight: 700; box-sizing: border-box">3</span>
+<div style="flex: 1; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center"><p style="margin: 0; font-size: 15px; font-weight: 600; color: #618764">[Perusahaan / magang]</p><span style="font-size: 13px; font-weight: 500; padding: 4px 12px; border: 1px solid #DCE5D4; border-radius: 999px">[Tahun]</span></div><h3 style="margin: 4px 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">[Posisi]</h3><p style="margin: 0; color: #52605A">[Kota], [internship / part-time]</p></div>
+</article>
+<article class="tl" style="display: flex; gap: 24px; padding: 24px 0; border-bottom: 1px dashed #DCE5D4; scroll-snap-align: center">
+<span class="dot" style="flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #DCE5D4; background: #FFFFFF; color: #618764; display: flex; align-items: center; justify-content: center; font-weight: 700; box-sizing: border-box">4</span>
+<div style="flex: 1; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center"><p style="margin: 0; font-size: 15px; font-weight: 600; color: #618764">[Kepanitiaan / komunitas]</p><span style="font-size: 13px; font-weight: 500; padding: 4px 12px; border: 1px solid #DCE5D4; border-radius: 999px">[Tahun]</span></div><h3 style="margin: 4px 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">[Peran]</h3><p style="margin: 0; color: #52605A">[Deskripsi singkat dari LinkedIn]</p></div>
+</article>
+<article class="tl" style="display: flex; gap: 24px; padding: 24px 0; scroll-snap-align: center">
+<span class="dot" style="flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #DCE5D4; background: #FFFFFF; color: #618764; display: flex; align-items: center; justify-content: center; font-weight: 700; box-sizing: border-box">5</span>
+<div style="flex: 1; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center"><p style="margin: 0; font-size: 15px; font-weight: 600; color: #618764">Research</p><span style="font-size: 13px; font-weight: 500; padding: 4px 12px; border: 1px solid #DCE5D4; border-radius: 999px">2026</span></div><h3 style="margin: 4px 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em">Journal and proceedings papers</h3><p style="margin: 0; color: #52605A">Brain tumor segmentation, and a proceedings paper from my thesis.</p></div>
+</article>
+</div>
+</div>
+</div>
+</section>
+
+<section id="ask" style="position: relative; background: #2B5748; color: #FFFFFF; overflow: hidden">
+<svg class="bg" aria-hidden="true" viewBox="0 0 800 800" style="left: 50%; top: 50%; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; animation: spin 90s linear infinite">
+<g fill="none" stroke="#3A6B5A" stroke-width="1.2"><circle cx="400" cy="400" r="120"></circle><circle cx="400" cy="400" r="200" stroke-dasharray="4 10"></circle><circle cx="400" cy="400" r="280"></circle><circle cx="400" cy="400" r="360" stroke-dasharray="2 12"></circle></g>
+<g fill="#D3F36B"><circle cx="520" cy="400" r="4"></circle><circle cx="400" cy="200" r="5"></circle><circle cx="120" cy="400" r="4"></circle><circle cx="655" cy="655" r="3"></circle></g>
+</svg>
+<div style="position: relative; z-index: 1; max-width: 1136px; margin: 0 auto; padding: 120px 32px">
+<div style="text-align: center; max-width: 760px; margin: 0 auto">
+<h2 style="margin: 0; font-weight: 700; color: #FFFFFF"><span class="d w" style="font-size: 80px; line-height: 1; animation-range: entry 0% cover 25%">Too busy to scroll?</span><br><span class="s w" style="font-size: 96px; line-height: 1.05; color: #D3F36B; animation-range: entry 10% cover 35%">Just ask me.</span></h2>
+<p class="rv" style="margin: 20px auto 0; max-width: 520px; color: #C9D8C2; font-size: 18px">An assistant that answers from my projects, skills and CV, running on Gemini with a Groq fallback. For anything serious, it hands you over to me on WhatsApp.</p>
+</div>
+<div class="rv" style="max-width: 960px; margin: 56px auto 0; background: #FFFFFF; color: #273338; border-radius: 32px; overflow: hidden">
+<div style="padding: 20px 28px; border-bottom: 1px solid #EEF3EA; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 50%; background: #2B5748; color: #D3F36B; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px">B</span><div><p style="margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3">Ask Bayu</p><p style="margin: 0; font-size: 13px; color: #52605A; line-height: 1.3; display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #618764"></span>AI assistant, answers from my portfolio</p></div></div>
+<a href="#wa" style="text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border: 1px solid #DCE5D4; border-radius: 999px">Talk to the real Bayu</a>
+</div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.55; background: #FBFCFA">
+<p style="margin: 0; align-self: flex-end; background: #2B5748; color: #FFFFFF; padding: 12px 18px; border-radius: 22px 22px 6px 22px; max-width: 70%">Has Bayu worked with Laravel?</p>
+<p style="margin: 0; align-self: flex-start; background: #F2F5EF; border: 1px solid #DCE5D4; padding: 12px 18px; border-radius: 22px 22px 22px 6px; max-width: 75%">Yes. PromptLab is a Laravel 12 API with Sanctum auth and a Vue 3 frontend on PostgreSQL. He also built a CRUD app for a laundry business in PHP. Want the GitHub links?</p>
+<p style="margin: 0; align-self: flex-end; background: #2B5748; color: #FFFFFF; padding: 12px 18px; border-radius: 22px 22px 6px 22px; max-width: 70%">And what is his thesis about?</p>
+<div style="align-self: flex-start; display: flex; gap: 6px; background: #F2F5EF; border: 1px solid #DCE5D4; padding: 16px 20px; border-radius: 22px 22px 22px 6px" aria-label="Assistant is typing"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2B5748; animation: type 1.2s infinite"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #2B5748; animation: type 1.2s .15s infinite"></span><span style="width: 8px; height: 8px; border-radius: 50%; background: #2B5748; animation: type 1.2s .3s infinite"></span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px">
+<button style="font: inherit; font-size: 14px; color: #273338; background: #FFFFFF; border: 1px solid #DCE5D4; border-radius: 999px; padding: 10px 16px">What has he built with Vue?</button>
+<button style="font: inherit; font-size: 14px; color: #273338; background: #FFFFFF; border: 1px solid #DCE5D4; border-radius: 999px; padding: 10px 16px">Explain MELORA</button>
+<button style="font: inherit; font-size: 14px; color: #273338; background: #FFFFFF; border: 1px solid #DCE5D4; border-radius: 999px; padding: 10px 16px">Which ML frameworks does he use?</button>
+<button style="font: inherit; font-size: 14px; color: #273338; background: #FFFFFF; border: 1px solid #DCE5D4; border-radius: 999px; padding: 10px 16px">Send me his CV</button>
+</div>
+</div>
+<div style="padding: 16px 20px; border-top: 1px solid #EEF3EA; display: flex; gap: 10px">
+<label for="askq4" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Your question</label>
+<input id="askq4" placeholder="Ask about my projects, skills or availability" style="flex: 1; min-width: 0; font: inherit; font-size: 16px; border: 1px solid #DCE5D4; border-radius: 999px; padding: 14px 20px; color: #273338">
+<button aria-label="Send" style="width: 52px; height: 52px; border: 0; border-radius: 50%; background: #2B5748; color: #D3F36B; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="grid" style="position: relative; padding: 140px 32px 120px; text-align: center; overflow: hidden">
+<svg class="bg" aria-hidden="true" viewBox="0 0 600 600" style="left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px; animation: spin 60s linear infinite reverse">
+<g fill="none" stroke="#E3EBDB" stroke-width="1.5"><circle cx="300" cy="300" r="160"></circle><circle cx="300" cy="300" r="230" stroke-dasharray="3 9"></circle><circle cx="300" cy="300" r="290"></circle></g>
+<circle cx="460" cy="300" r="6" fill="#9CB080"></circle><circle cx="300" cy="70" r="5" fill="#D3F36B" stroke="#2B5748" stroke-width="1.5"></circle>
+</svg>
+<div style="position: relative; z-index: 1">
+<h2 style="margin: 0; font-weight: 700"><span class="d w" style="font-size: 120px; line-height: 1; animation-range: entry 0% cover 25%">Let's</span> <span class="s w" style="font-size: 132px; line-height: 1; color: #2B5748; animation-range: entry 8% cover 33%">talk.</span></h2>
+<p class="rv" style="margin: 16px auto 0; max-width: 460px; color: #52605A; font-size: 17px">A web app, a collaboration, or a question about medical imaging. My inbox is open.</p>
+<a href="mailto:bayuaripradnya@gmail.com" class="rv" style="display: inline-block; margin-top: 20px; font-size: 28px; font-weight: 600">bayuaripradnya@gmail.com</a>
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px">
+<a href="#wa" style="text-decoration: none; padding: 16px 28px; background: #2B5748; color: #FFFFFF; border-radius: 999px; font-weight: 600">Chat on WhatsApp</a>
+<a href="#cv" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 16px 28px; background: #D3F36B; color: #273338; border-radius: 999px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download CV (PDF)</a>
+<a href="https://www.linkedin.com/in/PutuBayuAri" style="text-decoration: none; padding: 16px 28px; border: 1px solid #273338; border-radius: 999px; font-weight: 600; background: #FFFFFF">LinkedIn</a>
+<a href="https://github.com/Bayuarii" style="text-decoration: none; padding: 16px 28px; border: 1px solid #273338; border-radius: 999px; font-weight: 600; background: #FFFFFF">GitHub</a>
+</div>
+</div>
+</section>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #52605A; border-top: 1px solid #EEF3EA">
+<span>© 2026 Putu Bayu Ari Pradnya, Surabaya</span>
+<span>Built with Astro and Vue, hosted on Vercel</span>
+</footer>
+
+<a href="#ask" aria-label="Open Ask Bayu chat" style="position: absolute; right: 32px; top: 820px; z-index: 6; text-decoration: none; display: flex; align-items: center; gap: 10px; background: #2B5748; color: #FFFFFF; padding: 10px 20px 10px 10px; border-radius: 999px; font-size: 14px; font-weight: 600"><span style="width: 32px; height: 32px; border-radius: 50%; background: #D3F36B; color: #273338; display: flex; align-items: center; justify-content: center; animation: ping 1.6s infinite"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span>Ask Bayu</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { wi: 0, ci: 0, del: false }; this.hold = 0; }
+componentDidMount() {
+this.words = ['intelligent', 'useful', 'scalable', 'human'];
+this.t = setInterval(() => {
+const w = this.words[this.state.wi];
+let { wi, ci, del } = this.state;
+if (!del && ci < w.length) ci++;
+else if (!del) { del = true; this.hold = 14; }
+else if (this.hold > 0) { this.hold--; return; }
+else if (ci > 0) ci--;
+else { del = false; wi = (wi + 1) % this.words.length; }
+this.setState({ wi, ci, del });
+}, 95);
+}
+componentWillUnmount() { clearInterval(this.t); }
+renderVals() {
+if (!this.words) return { word: 'intelligent' };
+return { word: this.words[this.state.wi].slice(0, this.state.ci) };
+}
+}
+</script>
+</body>
+</html>
