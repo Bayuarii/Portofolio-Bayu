@@ -54,8 +54,8 @@ export const person = {
 export const socialLogos = {
   linkedin: multicolor('linkedin-icon'),
   github: siGithub.path,
-  // gelembung hijau resmi + cincin putih (tanpa gradien), telepon hitam
-  whatsapp: multicolor('whatsapp-icon', ['#25d366', '#ffffff'], { '#fff': '#111b21' }),
+  // versi hitam: gelembung #111b21, cincin & telepon putih (cincin putih menjaga kontras di tombol forest)
+  whatsapp: multicolor('whatsapp-icon', ['#111b21', '#ffffff']),
 };
 
 export const navLinks = [
