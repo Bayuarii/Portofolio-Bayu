@@ -1,0 +1,39 @@
+---
+import AskBayu from './AskBayu.vue';
+import { askChips, person } from '@/data/site';
+---
+
+<section id="ask" class="relative overflow-hidden bg-forest text-white">
+  <!-- Cincin orbit. Berputar pelan di langkah 3. -->
+  <svg
+    class="deco top-1/2 left-1/2 size-[1400px] -translate-x-1/2 -translate-y-1/2"
+    viewBox="0 0 800 800"
+    aria-hidden="true"
+    data-spin
+  >
+    <g fill="none" stroke="var(--on-forest-ring)" stroke-width="1.2">
+      <circle cx="400" cy="400" r="120"></circle>
+      <circle cx="400" cy="400" r="200" stroke-dasharray="4 10"></circle>
+      <circle cx="400" cy="400" r="280"></circle>
+      <circle cx="400" cy="400" r="360" stroke-dasharray="2 12"></circle>
+    </g>
+    <g fill="var(--lime)">
+      <circle cx="520" cy="400" r="4"></circle><circle cx="400" cy="200" r="5"></circle>
+      <circle cx="120" cy="400" r="4"></circle><circle cx="655" cy="655" r="3"></circle>
+    </g>
+  </svg>
+
+  <div class="relative z-10 mx-auto max-w-[1136px] px-4 py-24 sm:px-8 lg:py-[120px]">
+    <div class="mx-auto max-w-[760px] text-center">
+      <h2 class="m-0 font-bold">
+        <span class="display block text-[clamp(44px,6.5vw,80px)] leading-none">Too busy to scroll?</span>
+        <span class="accent block text-[clamp(52px,8vw,96px)] leading-[1.05] text-lime">Just ask me.</span>
+      </h2>
+      <p class="mx-auto mt-5 mb-0 max-w-[520px] text-lg text-on-forest">
+        An assistant that answers from my projects, skills and CV, running on Gemini with a Groq fallback. For
+        anything serious, it hands you over to me on WhatsApp.
+      </p>
+    </div>
+    <AskBayu client:visible chips={askChips} whatsapp={person.whatsapp} />
+  </div>
+</section>

@@ -1,0 +1,10 @@
+---
+import { person } from '@/data/site';
+---
+
+<footer
+  class="container-page flex flex-wrap justify-between gap-3 border-t border-(--chat-line) pt-6 pb-10 text-sm text-text-2"
+>
+  <span>© {new Date().getFullYear()} {person.name}, {person.city}</span>
+  <span>Built with Astro and Vue, hosted on Vercel</span>
+</footer>

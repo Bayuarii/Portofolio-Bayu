@@ -1,0 +1,44 @@
+---
+import Icon from './ui/Icon.vue';
+import { ovenItems } from '@/data/site';
+---
+
+<section id="now" class="container-page pt-10 pb-[120px]">
+  <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+    <h2 class="h-section">
+      <span class="display">Still in the</span> <span class="accent text-accent-serif">oven</span>
+    </h2>
+    <p class="m-0 max-w-[340px] text-text-2">Things I'm building right now. Half-baked on purpose, so check back soon.</p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+    {
+      ovenItems.map((item) => (
+        <article class="flex flex-col gap-4 rounded-[28px] border border-forest bg-forest p-7 text-white">
+          <div class="flex items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-2 rounded-full bg-lime px-3 py-1.5 text-[13px] font-semibold text-(--on-lime)">
+              <span data-spin class="flex">
+                <Icon name="spinner" size={14} strokeWidth={2.5} />
+              </span>
+              {item.status}
+            </span>
+            <span class="text-[13px] text-on-forest">{item.tag}</span>
+          </div>
+          <h3 class="m-0 text-[26px] leading-[1.15] font-bold tracking-[-0.02em]">{item.title}</h3>
+          <p class="m-0 text-[15px] text-on-forest">{item.description}</p>
+          <div class="mt-auto h-1.5 overflow-hidden rounded-full bg-(--on-forest-track)" aria-hidden="true">
+            <div class="h-full w-2/5 rounded-full bg-lime" data-progress />
+          </div>
+          <p
+            class:list={[
+              'm-0 rounded-xl bg-(--on-forest-well) px-3.5 py-2.5 text-lime',
+              item.terminal ? 'font-mono text-xs' : 'text-[13px] font-medium',
+            ]}
+          >
+            {item.note}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</section>

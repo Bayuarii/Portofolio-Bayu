@@ -1,17 +1,38 @@
 ---
 import Base from '@/layouts/Base.astro';
-import ThemeSwitch from '@/components/ThemeSwitch.vue';
+import Nav from '@/components/Nav.astro';
+import Hero from '@/components/Hero.astro';
+import TechMarquee from '@/components/TechMarquee.astro';
+import About from '@/components/About.astro';
+import ProjectRail from '@/components/ProjectRail.vue';
+import Skills from '@/components/Skills.astro';
+import Oven from '@/components/Oven.astro';
+import ExperienceList from '@/components/ExperienceList.vue';
+import AskSection from '@/components/AskSection.astro';
+import Contact from '@/components/Contact.astro';
+import Footer from '@/components/Footer.astro';
+import FloatingAsk from '@/components/FloatingAsk.astro';
+import { getExperience, getProjects } from '@/lib/content';
+import { person } from '@/data/site';
+
+const projects = await getProjects();
+const experience = await getExperience();
+const moreCount = Math.max(person.publicRepos - projects.length, 0);
 ---
 
-<!-- TODO: placeholder langkah 1. Diganti section lengkap di langkah 2. -->
-<Base title="Putu Bayu Ari Pradnya">
-  <main class="grid min-h-dvh place-items-center px-6 text-center">
-    <div>
-      <ThemeSwitch client:load />
-      <h1 class="display mt-8 text-[clamp(48px,9vw,112px)] leading-none">
-        Building <span class="accent">soon</span>
-      </h1>
-      <p class="mt-6 text-text-2">Web developer and machine learning engineer.</p>
-    </div>
+<Base title="Putu Bayu Ari Pradnya | Web Developer & ML Engineer">
+  <Nav />
+  <main>
+    <Hero />
+    <TechMarquee />
+    <About />
+    <ProjectRail projects={projects} moreCount={moreCount} githubUrl={person.github} />
+    <Skills />
+    <Oven />
+    <ExperienceList items={experience} />
+    <AskSection />
+    <Contact />
   </main>
+  <Footer />
+  <FloatingAsk />
 </Base>
