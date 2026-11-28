@@ -5,6 +5,8 @@ category: Machine learning, LLM agent
 summary: Music and film recommender. A Random Forest guesses a song's mood, and a Gemini agent with LangGraph tools talks you through it.
 stack: [Streamlit, scikit-learn, LangGraph, Gemini]
 repo: https://github.com/Bayuarii/Final-Project-DSAI
+image: ../../assets/projects/melora.png
+imageAlt: MELORA screens stacked, the landing page with the logo, the music page with mood prediction sliders and the film chat assistant
 ---
 
 ## What it does
