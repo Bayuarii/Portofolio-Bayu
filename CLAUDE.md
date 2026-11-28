@@ -88,7 +88,8 @@ Transisi warna 300ms.
    kotak deteksi "person 0.99", garis scan lime, lencana bulat berputar. Statistik: 3+ years writing code,
    14 public repositories, 2 medical vision models.
 5. Selected work: rel horizontal, kartu sama ukuran (420x560), bingkai mockup browser, scroll-snap.
-   Desktop: section di-pin dengan ScrollTrigger dan scroll vertikal menggeser rel ke kiri. HP: scroll horizontal biasa.
+   Roda mouse/touchpad di atas kartu menggeser rel ke samping; di luar rel atau saat rel mentok, halaman scroll biasa
+   (tanpa pin, keputusan 2026-11-28). HP: swipe horizontal dengan snap.
    Kartu terakhir "+N more on GitHub".
 6. Skills & expertise: bento. What I do (chip), kartu "3+ years of programming", marquee tools, soft skills.
    Latar: kontur topografi yang bergeser pelan.
@@ -108,7 +109,7 @@ Desain di folder `design/` hanya versi desktop 1440px. Versi HP dan tablet dibua
 - Nav: di bawah `md` jadi tombol menu (hamburger) yang membuka panel; theme switch dan Let's talk tetap terlihat.
 - Hero: kata yang diketik tanpa `min-width` di HP; garis dekorasi kiri-kanan disembunyikan di bawah `md`.
 - About: foto di atas teks di bawah `lg`; teks raksasa di belakang dikecilkan; statistik tetap 3 kolom tapi angka lebih kecil.
-- Selected work: di bawah `lg` tanpa pin GSAP, cukup scroll horizontal dengan snap; kartu 85vw x 520px.
+- Selected work: di bawah `lg` scroll horizontal dengan snap; kartu 85vw x 520px.
 - Skills dan Still in the oven: grid 3 kolom jadi 1 kolom di bawah `md`, 2 kolom di `md`.
 - Experience: judul di atas bingkai di bawah `lg`; bingkai tetap setinggi ~3 item.
 - Ask Bayu: jendela chat full width, chip pertanyaan bisa di-scroll horizontal.
@@ -129,7 +130,7 @@ Desain di folder `design/` hanya versi desktop 1440px. Versi HP dan tablet dibua
 - Kaidah: sekali jalan, mulai saat elemen di 85% tinggi layar, durasi 0.6-1s ease-out, jarak gerak 24px (HP) / 40px
   (desktop), isi layar pertama tidak disembunyikan. Jangan pasang reveal di elemen dekat ujung halaman (footer):
   titik pemicunya tidak pernah tercapai.
-- Animasi berjalan juga di HP; hanya pin rel Selected work yang khusus desktop.
+- Animasi berjalan juga di HP.
 
 ## Hindari "AI slop"
 - Tidak ada gradien dekoratif, glow, emoji, atau ikon brand berwarna-warni.

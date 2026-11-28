@@ -189,36 +189,8 @@ function initScrubbedBackgrounds(): void {
   });
 }
 
-/** Desktop: section Work di-pin, scroll vertikal menggeser rel ke kiri. */
-function initRailPin(): void {
-  const section = document.querySelector<HTMLElement>('[data-rail-section]');
-  const rail = section?.querySelector<HTMLElement>('[data-rail]');
-  if (!section || !rail) return;
-
-  gsap.matchMedia().add('(min-width: 1024px)', () => {
-    const scrollDistance = () => rail.scrollWidth - rail.clientWidth;
-    rail.classList.add('is-pinned');
-    gsap.to(rail, {
-      scrollLeft: scrollDistance,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: section,
-        start: 'top 64px', // berhenti tepat di bawah nav sticky
-        end: () => `+=${scrollDistance()}`,
-        pin: true,
-        scrub: 0.5,
-        invalidateOnRefresh: true,
-      },
-    });
-    // dipanggil otomatis saat media query tidak cocok lagi
-    return () => rail.classList.remove('is-pinned');
-  });
-}
-
 export function initScrollAnimations(): void {
   initSmoothScroll();
-  // Pin dibuat paling awal: spacer-nya menggeser posisi semua trigger di bawahnya.
-  initRailPin();
   initHeadings();
   initParagraphs();
   initBlocks();

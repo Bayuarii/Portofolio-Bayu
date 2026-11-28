@@ -13,7 +13,7 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
 </script>
 
 <template>
-  <section id="work" class="pt-10 pb-[120px]" data-rail-section>
+  <section id="work" class="pt-10 pb-[120px]">
     <div class="container-page mb-10 flex flex-wrap items-end justify-between gap-4">
       <h2 class="h-section">
         <span class="display">Selected</span> <span class="accent text-accent-serif">work</span>
@@ -26,7 +26,7 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
       </p>
     </div>
 
-    <!-- tabindex agar rel bisa digeser dengan keyboard. Di desktop di-pin oleh scripts/motion/rail-pin.ts -->
+    <!-- tabindex agar rel bisa digeser dengan keyboard. Roda mouse di atas rel: scripts/motion/rail-wheel.ts -->
     <div class="rail scrollbar-thin" data-rail role="region" aria-label="Projects" tabindex="0">
       <article
         v-for="p in projects"
@@ -94,10 +94,11 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
   width: min(280px, 70vw);
   height: 520px;
 }
-.rail.is-pinned {
-  /* digeser oleh ScrollTrigger; snap akan melawan tween scrollLeft */
-  scroll-snap-type: none;
-  scrollbar-width: none;
+@media (pointer: fine) {
+  /* mouse/touchpad: rel digeser halus oleh rail-wheel.ts, snap akan melawan pergeseran itu */
+  .rail {
+    scroll-snap-type: none;
+  }
 }
 @media (min-width: 1024px) {
   .card {
