@@ -7,6 +7,8 @@ link:
   href: https://website-by-bangunan.vercel.app
   label: Visit the site
 repo: https://github.com/Bayuarii/Website-ByBangunan
+image: ../../assets/projects/bybangunan.png
+imageAlt: ByBangunan home page hero above the Harga Produk price page
 ---
 
 ## What it does
