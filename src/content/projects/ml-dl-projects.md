@@ -4,6 +4,8 @@ order: 6
 category: Coursework
 summary: 'Several machine learning and deep learning projects from my university courses. TODO: name the main ones.'
 stack: [Python]
+image: ../../assets/projects/ml-dl-projects.png
+imageAlt: Notebook screenshots of a U-Net brain tumor segmentation result, a song mood scatter plot, an ANN model in TensorFlow and an SVM classification report with 0.98 accuracy
 ---
 
 ## What it does
