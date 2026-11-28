@@ -46,10 +46,11 @@ export const person = {
   publicRepos: 14,
 } as const;
 
-// Logo tombol LinkedIn (biru asli) dan GitHub (ikut warna teks, karena hitamnya hilang di dark mode).
+// Logo tombol kontak. LinkedIn & WhatsApp warna asli; GitHub ikut warna teks (hitamnya hilang di dark mode).
 export const socialLogos = {
   linkedin: multicolor('linkedin-icon'),
   github: siGithub.path,
+  whatsapp: multicolor('whatsapp-icon', ['#25d366', '#ffffff']), // hijau resmi + cincin putih, tanpa gradien
 };
 
 export const navLinks = [

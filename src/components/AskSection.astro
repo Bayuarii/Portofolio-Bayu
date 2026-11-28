@@ -1,6 +1,6 @@
 ---
 import AskBayu from './AskBayu.vue';
-import { askChips, person } from '@/data/site';
+import { askChips, person, socialLogos } from '@/data/site';
 ---
 
 <section id="ask" class="relative overflow-hidden bg-forest text-white">
@@ -31,6 +31,6 @@ import { askChips, person } from '@/data/site';
         anything serious, it hands you over to me on WhatsApp.
       </p>
     </div>
-    <AskBayu client:visible chips={askChips} whatsapp={person.whatsapp} />
+    <AskBayu client:visible chips={askChips} whatsapp={person.whatsapp} whatsappLogo={socialLogos.whatsapp} />
   </div>
 </section>

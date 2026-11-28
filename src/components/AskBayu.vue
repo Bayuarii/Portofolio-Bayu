@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import Icon from './ui/Icon.vue';
+import type { MulticolorLogo } from '@/data/site';
 
 export interface ChatMessage {
   role: 'user' | 'assistant';
   text: string;
 }
 
-defineProps<{ chips: readonly string[]; whatsapp: string | null }>();
+defineProps<{ chips: readonly string[]; whatsapp: string | null; whatsappLogo: MulticolorLogo }>();
 
 // TODO: langkah 5 ganti percakapan contoh dengan state chat sungguhan + streaming dari /api/chat.
 const messages: ChatMessage[] = [
@@ -34,9 +35,12 @@ const messages: ChatMessage[] = [
       <a
         v-if="whatsapp"
         :href="whatsapp"
-        class="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm font-semibold no-underline"
-        >Talk to the real Bayu</a
+        class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold no-underline"
       >
+        <!-- SVG logo dibuat saat build dari @iconify-json/logos, bukan input pengguna -->
+        <svg width="18" height="18" :viewBox="whatsappLogo.viewBox" aria-hidden="true" focusable="false" v-html="whatsappLogo.body" />
+        Talk to the real Bayu
+      </a>
     </div>
 
     <div class="flex flex-col gap-3.5 bg-(--chat-bg) p-5 leading-[1.55] sm:p-7" aria-live="polite">
