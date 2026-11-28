@@ -5,9 +5,12 @@ import { initOffscreenPause } from './offscreen';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Bukan gerakan, jadi tetap aktif saat reduced motion.
-initExperienceFocus();
 initFabVisibility();
+
+if (!reducedMotion) {
+  // Reduced motion: semua item Experience opacity 1, tanpa efek fokus.
+  initExperienceFocus();
+}
 
 if (!reducedMotion) {
   initOffscreenPause();

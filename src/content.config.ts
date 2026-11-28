@@ -25,20 +25,19 @@ const projects = defineCollection({
       }),
 });
 
-export const experienceTypes = ['education', 'organization', 'work', 'committee', 'research'] as const;
+export const experienceTypes = ['Internship', 'Organization', 'Training', 'Event'] as const;
 
 const experience = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/experience' }),
   schema: z.object({
-    order: z.number().int(),
+    order: z.number().int(), // 1 = paling atas
     org: z.string(),
+    place: z.string(),
     role: z.string(),
-    year: z.string(),
     type: z.enum(experienceTypes),
-    place: z.string().optional(),
-    // Contoh: internship, part-time. Ditampilkan bersama place jika summary kosong.
-    employment: z.string().optional(),
-    summary: z.string().optional(),
+    start: z.string(), // contoh "Feb 2026"
+    end: z.string(),
+    summary: z.string(), // bahasa Inggris
   }),
 });
 

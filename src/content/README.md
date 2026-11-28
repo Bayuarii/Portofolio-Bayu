@@ -49,13 +49,13 @@ Buat file di `experience/`, misalnya `experience/06-nama.md`:
 
 ```md
 ---
-order: 6                  # urutan di list, harus unik
-org: Nama organisasi
+order: 6                  # urutan di list (1 = paling atas), harus unik
+org: Nama organisasi / perusahaan
+place: Surabaya
 role: Peran
-year: 2025 – now
-type: organization        # education | organization | work | committee | research
-place: Surabaya           # opsional
-employment: internship    # opsional, dipakai bersama place jika summary kosong
-summary: Satu kalimat pencapaian.   # opsional
+type: Internship          # Internship | Organization | Training | Event
+start: Jan 2026
+end: Mar 2026
+summary: Satu kalimat pencapaian, bahasa Inggris.
 ---
 ```

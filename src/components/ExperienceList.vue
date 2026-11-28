@@ -1,10 +1,12 @@
 <script setup lang="ts">
 export interface ExperienceItem {
   id: string;
-  org: string;
+  /** "org, place" */
+  meta: string;
+  /** "start – end" */
+  period: string;
   role: string;
-  year: string;
-  description: string;
+  summary: string;
 }
 
 defineProps<{ items: ExperienceItem[] }>();
@@ -18,7 +20,8 @@ defineProps<{ items: ExperienceItem[] }>();
       <div class="min-w-0 lg:basis-[380px]">
         <h2 class="accent m-0 text-[clamp(56px,6vw,88px)] leading-none">Experience</h2>
         <p class="mt-4 mb-0 max-w-[300px] bg-(--bg-glass) text-text-2" data-reveal="lines">
-          Campus, research and the work in between. Scroll inside the list, each one comes into focus.
+          Two internships, an AI training program and two years leading a campus organization. Scroll inside the
+          list, each one comes into focus.
         </p>
       </div>
 
@@ -28,21 +31,21 @@ defineProps<{ items: ExperienceItem[] }>();
           <li
             v-for="(item, i) in items"
             :key="item.id"
-            class="flex snap-center gap-4 border-b border-dashed border-line py-6 last:border-b-0 sm:gap-6"
+            class="item relative flex snap-center gap-4 border-b border-dashed border-line py-6 last:border-b-0 sm:gap-6"
           >
             <span
-              class="flex size-[46px] flex-none items-center justify-center rounded-full border-2 border-line bg-surface-2 font-bold text-label"
+              class="relative z-[1] flex size-[46px] flex-none items-center justify-center rounded-full border-2 border-line bg-surface-2 font-bold text-label"
               aria-hidden="true"
               data-dot
               >{{ i + 1 }}</span
             >
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center justify-between gap-3">
-                <p class="m-0 text-[15px] font-semibold text-label">{{ item.org }}</p>
-                <span class="rounded-full border border-line px-3 py-1 text-[13px] font-medium">{{ item.year }}</span>
+                <p class="m-0 text-[15px] font-semibold text-label">{{ item.meta }}</p>
+                <span class="rounded-full border border-line px-3 py-1 text-[13px] font-medium whitespace-nowrap">{{ item.period }}</span>
               </div>
               <h3 class="my-1 text-[clamp(22px,2.4vw,26px)] leading-snug font-bold tracking-[-0.02em]">{{ item.role }}</h3>
-              <p class="m-0 text-text-2">{{ item.description }}</p>
+              <p class="m-0 text-text-2">{{ item.summary }}</p>
             </div>
           </li>
         </ol>
@@ -70,7 +73,25 @@ defineProps<{ items: ExperienceItem[] }>();
   mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
 }
 
-/* Aktif hanya jika JS memasang .js-focus; tanpa JS semua item terlihat penuh */
+/* Garis vertikal yang menghubungkan nomor, dari tengah nomor pertama sampai tengah nomor terakhir.
+   Tengah nomor = padding-top item (24px) + setengah nomor (23px). Nomor berlatar solid menutup garis. */
+.item::before {
+  content: '';
+  position: absolute;
+  left: 22px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.item:first-child::before {
+  top: 47px;
+}
+.item:last-child::before {
+  bottom: calc(100% - 47px);
+}
+
+/* Aktif hanya jika JS memasang .js-focus; tanpa JS / reduced motion semua item terlihat penuh */
 .js-focus li {
   opacity: 0.3;
   transition: opacity 0.4s;

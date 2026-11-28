@@ -42,10 +42,9 @@ export async function getExperience(): Promise<ExperienceItem[]> {
   const entries = sortByOrder(await getCollection('experience'), 'experience');
   return entries.map(({ id, data }) => ({
     id,
-    org: data.org,
+    meta: `${data.org}, ${data.place}`,
+    period: `${data.start} – ${data.end}`,
     role: data.role,
-    year: data.year,
-    // Item tanpa ringkasan menampilkan "kota, jenis" seperti di desain
-    description: data.summary ?? [data.place, data.employment].filter(Boolean).join(', '),
+    summary: data.summary,
   }));
 }

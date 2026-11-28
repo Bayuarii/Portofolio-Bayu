@@ -35,7 +35,7 @@ tapi tulis ulang sebagai komponen Astro/Vue yang bersih. Jangan menyalin `suppor
 src/
   content/
     projects/      melora.md, promptlab.md, hydro-siak.md, sentiment-svm.md, bybangunan.md, cahaya-laundry.md
-    experience/    satu file .md per pengalaman (order, org, role, year, place, type)
+    experience/    satu file .md per pengalaman (order, org, place, role, type, start, end, summary)
   components/
     Nav.astro, ThemeSwitch.vue, Hero.astro, Typewriter.vue, TechMarquee.astro,
     About.astro, ProjectRail.vue, Skills.astro, Oven.astro, ExperienceList.vue,
