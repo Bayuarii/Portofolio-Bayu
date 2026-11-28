@@ -120,7 +120,11 @@ Desain di folder `design/` hanya versi desktop 1440px. Versi HP dan tablet dibua
 - Lenis untuk smooth scroll (lerp ~0.1), disambungkan ke `gsap.ticker`.
 - GSAP SplitText: judul section muncul per kata (yPercent 60 -> 0, opacity 0 -> 1, stagger 0.08, start "top 80%").
 - Motion: kartu masuk dengan `inView` (y 24 -> 0, spring), hover y -8 dan border lime/sage.
-- Satu momen pembuka di hero saja. Jangan menambah fade-up di setiap elemen kecil.
+- Satu momen pembuka di hero. Elemen lain muncul saat discroll lewat atribut, bukan per komponen:
+  `data-reveal` (naik + muncul, berurutan), `data-card` (spring Motion), `data-count` (angka menghitung),
+  `data-parallax` / `data-parallax-x` / `data-zoom` / `data-clip-reveal` (latar mengikuti scroll).
+  Jangan memasang reveal di elemen sangat kecil (chip, label, ikon).
+- Animasi berjalan juga di HP; hanya pin rel Selected work yang khusus desktop.
 
 ## Hindari "AI slop"
 - Tidak ada gradien dekoratif, glow, emoji, atau ikon brand berwarna-warni.

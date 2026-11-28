@@ -20,7 +20,7 @@ const messages: ChatMessage[] = [
 </script>
 
 <template>
-  <div class="mx-auto mt-14 max-w-[960px] overflow-hidden rounded-[32px] bg-surface-2 text-text">
+  <div class="mx-auto mt-14 max-w-[960px] overflow-hidden rounded-[32px] bg-surface-2 text-text" data-reveal>
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-(--chat-line) px-5 py-5 sm:px-7">
       <div class="flex items-center gap-3">
         <span class="flex size-11 items-center justify-center rounded-full bg-forest text-lg font-bold text-lime" aria-hidden="true">B</span>

@@ -17,12 +17,12 @@ defineProps<{ items: ExperienceItem[] }>();
     <div class="relative z-10 mx-auto flex max-w-[1136px] flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
       <div class="min-w-0 lg:basis-[380px]">
         <h2 class="accent m-0 text-[clamp(56px,6vw,88px)] leading-none">Experience</h2>
-        <p class="mt-4 mb-0 max-w-[300px] bg-(--bg-glass) text-text-2">
+        <p class="mt-4 mb-0 max-w-[300px] bg-(--bg-glass) text-text-2" data-reveal>
           Campus, research and the work in between. Scroll inside the list, each one comes into focus.
         </p>
       </div>
 
-      <div class="relative min-w-0 rounded-[28px] border border-line bg-surface-2 pr-3 pl-5 sm:pl-9 lg:flex-1">
+      <div class="relative min-w-0 rounded-[28px] border border-line bg-surface-2 pr-3 pl-5 sm:pl-9 lg:flex-1" data-reveal>
         <!-- Tinggi ~3 item. Fokus item tengah diatur scripts/motion/experience-focus.ts -->
         <ol class="list scrollbar-thin" role="list" aria-label="Experience" tabindex="0" data-lenis-prevent data-focus-list>
           <li

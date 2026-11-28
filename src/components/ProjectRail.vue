@@ -18,7 +18,7 @@ defineProps<{ projects: ProjectCard[]; moreCount: number; githubUrl: string }>()
       <h2 class="h-section">
         <span class="display">Selected</span> <span class="accent text-accent-serif">work</span>
       </h2>
-      <p class="m-0 flex items-center gap-2.5 font-medium text-text-2">
+      <p class="m-0 flex items-center gap-2.5 font-medium text-text-2" data-reveal>
         Scroll sideways
         <svg width="40" height="14" viewBox="0 0 40 14" fill="none" stroke="var(--accent-serif)" stroke-width="2" aria-hidden="true">
           <path d="M0 7h36M30 1l6 6-6 6" />

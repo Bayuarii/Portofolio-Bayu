@@ -5,13 +5,8 @@ import { person } from '@/data/site';
 ---
 
 <section id="contact" class="grid-bg relative overflow-hidden px-5 pt-[140px] pb-[120px] text-center sm:px-8">
-  <svg
-    class="deco top-1/2 left-1/2 size-[900px] -translate-x-1/2 -translate-y-1/2"
-    viewBox="0 0 600 600"
-    aria-hidden="true"
-    data-spin
-    style="--duration: 60s; --direction: reverse"
-  >
+  <div class="deco top-1/2 left-1/2 size-[900px] -translate-x-1/2 -translate-y-1/2" aria-hidden="true" data-zoom>
+  <svg class="size-full" viewBox="0 0 600 600" data-spin style="--duration: 60s; --direction: reverse">
     <g fill="none" stroke="var(--deco-line)" stroke-width="1.5">
       <circle cx="300" cy="300" r="160"></circle>
       <circle cx="300" cy="300" r="230" stroke-dasharray="3 9"></circle>
@@ -20,25 +15,26 @@ import { person } from '@/data/site';
     <circle cx="460" cy="300" r="6" fill="var(--node-fill)"></circle>
     <circle cx="300" cy="70" r="5" fill="var(--lime)" stroke="var(--forest)" stroke-width="1.5"></circle>
   </svg>
+  </div>
 
   <div class="relative z-10">
     <h2 class="m-0 font-bold">
       <span class="display text-[clamp(56px,10vw,120px)] leading-none">Let's</span>{' '}
       <span class="accent ms-[0.2em] text-[clamp(62px,11vw,132px)] leading-none text-accent-serif">talk.</span>
     </h2>
-    <p class="mx-auto mt-4 mb-0 max-w-[460px] text-[17px] text-text-2">
+    <p class="mx-auto mt-4 mb-0 max-w-[460px] text-[17px] text-text-2" data-reveal>
       A web app, a collaboration, or a question about medical imaging. My inbox is open.
     </p>
     <a
       href={`mailto:${person.email}`}
-      class="mt-5 inline-block text-[clamp(20px,4vw,28px)] font-semibold break-all">{person.email}</a
+      class="mt-5 inline-block text-[clamp(20px,4vw,28px)] font-semibold break-all" data-reveal>{person.email}</a
     >
 
     <div class="mx-auto mt-10 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center">
-      {person.whatsapp && <Button href={person.whatsapp} size="lg">Chat on WhatsApp</Button>}
-      <Button href={person.cv} variant="accent" size="lg" download><Icon name="download" />Download CV (PDF)</Button>
-      <Button href={person.linkedin} variant="outline" size="lg">LinkedIn</Button>
-      <Button href={person.github} variant="outline" size="lg">GitHub</Button>
+      {person.whatsapp && <Button href={person.whatsapp} size="lg" data-reveal>Chat on WhatsApp</Button>}
+      <Button href={person.cv} variant="accent" size="lg" download data-reveal><Icon name="download" />Download CV (PDF)</Button>
+      <Button href={person.linkedin} variant="outline" size="lg" data-reveal>LinkedIn</Button>
+      <Button href={person.github} variant="outline" size="lg" data-reveal>GitHub</Button>
     </div>
   </div>
 </section>

@@ -97,14 +97,6 @@
   .is-offscreen * {
     animation-play-state: paused !important;
   }
-
-  /* HP: latar besar yang berputar dibuat diam demi performa */
-  @media (width < 48rem) {
-    .deco[data-spin],
-    [data-dots] {
-      animation: none;
-    }
-  }
 }
 
 /* Hover kartu: pakai properti `translate` agar tidak bentrok dengan transform dari Motion */
