@@ -2,6 +2,7 @@
 import {
   siAstro,
   siFigma,
+  siGithub,
   siJavascript,
   siLaravel,
   siMysql,
@@ -43,6 +44,12 @@ export const person = {
   whatsapp: whatsappNumber ? `https://wa.me/${whatsappNumber}` : null,
   publicRepos: 14,
 } as const;
+
+// Logo tombol LinkedIn (biru asli) dan GitHub (ikut warna teks, karena hitamnya hilang di dark mode).
+export const socialLogos = {
+  linkedin: multicolor('linkedin-icon'),
+  github: siGithub.path,
+};
 
 export const navLinks = [
   { href: '#about', label: 'About' },

@@ -1,7 +1,8 @@
 ---
 import Button from './ui/Button.astro';
+import BrandIcon from './ui/BrandIcon.astro';
 import Icon from './ui/Icon.vue';
-import { person } from '@/data/site';
+import { person, socialLogos } from '@/data/site';
 ---
 
 <section id="contact" class="grid-bg relative overflow-hidden px-5 pt-[140px] pb-[120px] text-center sm:px-8">
@@ -33,8 +34,8 @@ import { person } from '@/data/site';
     <div class="mx-auto mt-10 flex max-w-sm flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center" data-stagger>
       {person.whatsapp && <Button href={person.whatsapp} size="lg">Chat on WhatsApp</Button>}
       <Button href={person.cv} variant="accent" size="lg" download><Icon name="download" />Download CV (PDF)</Button>
-      <Button href={person.linkedin} variant="outline" size="lg">LinkedIn</Button>
-      <Button href={person.github} variant="outline" size="lg">GitHub</Button>
+      <Button href={person.linkedin} variant="outline" size="lg"><BrandIcon art={socialLogos.linkedin} size={18} />LinkedIn</Button>
+      <Button href={person.github} variant="outline" size="lg"><BrandIcon path={socialLogos.github} size={18} />GitHub</Button>
     </div>
   </div>
 </section>
