@@ -14,8 +14,9 @@ const { variant = 'primary', size = 'md', class: className, ...attrs } = Astro.p
 const variants: Record<Variant, string> = {
   primary: 'bg-btn-bg text-btn-text hover:text-btn-text hover:opacity-90',
   outline: 'border border-(--btn-outline) bg-surface-2 text-text hover:border-(--hover-border)',
+  // Tampil seperti outline, terisi lime saat hover/fokus (dua tema)
   accent:
-    'border border-(--btn-accent-border) bg-(--btn-accent-bg) text-(--btn-accent-text) hover:text-(--btn-accent-text) hover:opacity-90',
+    'border border-(--btn-outline) bg-surface-2 text-text transition-colors hover:border-lime hover:bg-lime hover:text-(--on-lime) focus-visible:border-lime focus-visible:bg-lime focus-visible:text-(--on-lime)',
 };
 
 const sizes = { md: 'px-6 py-3.5', lg: 'px-7 py-4' };
