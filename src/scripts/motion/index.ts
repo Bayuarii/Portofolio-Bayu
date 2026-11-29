@@ -13,6 +13,12 @@ if (!reducedMotion) {
 }
 
 if (!reducedMotion) {
+  // Reload mengembalikan posisi scroll lama; elemen di atasnya lalu dianggap "layar pertama" dan tidak pernah
+  // dianimasikan. Mulai dari atas supaya semua reveal tetap jalan (kecuali membuka #anchor).
+  if (!location.hash) {
+    history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+  }
   initOffscreenPause();
   // GSAP/Lenis/Motion dimuat terpisah agar tidak ikut diunduh bila reduced motion.
   void import('./scroll').then(({ initScrollAnimations }) => initScrollAnimations());
