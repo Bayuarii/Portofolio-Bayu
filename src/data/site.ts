@@ -65,7 +65,7 @@ export const navLinks = [
   { href: '#work', label: 'Work' },
   { href: '#skills', label: 'Skills' },
   { href: '#experience', label: 'Experience' },
-  { href: '#ask', label: 'Ask Bayka' },
+  { href: '#ask', label: 'Ask Bayka', highlight: true },
 ] as const;
 
 export const heroWords = ['intelligent', 'useful', 'scalable', 'human'] as const;
