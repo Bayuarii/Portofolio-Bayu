@@ -2,7 +2,7 @@
 title: UI/UX design
 order: 4
 category: Design
-summary: Clickable mobile app prototypes in Figma, from onboarding to checkout, for a merch store, a property listing app and a six-screen app flow.
+summary: Clickable mobile app prototypes in Figma, from onboarding to checkout, for a merch store and a property app.
 stack: [Figma]
 image: ../../assets/projects/ui-ux-design.png
 imageAlt: Figma prototype flows for three mobile apps, a merch store, a property listing app and a yellow-themed app

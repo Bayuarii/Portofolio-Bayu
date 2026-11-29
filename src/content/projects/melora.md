@@ -2,8 +2,8 @@
 title: MELORA
 order: 1
 category: Machine learning, LLM agent
-summary: Music and film recommender. A Random Forest guesses a song's mood, and a Gemini agent with LangGraph tools talks you through it.
-stack: [Streamlit, scikit-learn, LangGraph, Gemini]
+summary: Music and film recommender. A Random Forest predicts a song's mood, and an LLM agent built with LangGraph chats about the picks.
+stack: [Python, Streamlit, scikit-learn, LangGraph]
 repo: https://github.com/Bayuarii/Final-Project-DSAI
 image: ../../assets/projects/melora.png
 imageAlt: MELORA screens stacked, the landing page with the logo, the music page with mood prediction sliders and the film chat assistant
@@ -11,19 +11,15 @@ imageAlt: MELORA screens stacked, the landing page with the logo, the music page
 
 ## What it does
 
-Recommends music and films. A Random Forest model predicts the mood of a song, and a Gemini agent built with LangGraph tools talks the user through the recommendations.
+Recommends music by mood and films by rating, genre and year. A chat assistant answers requests in plain language, such as "recommend an action film from 2020".
 
 ## How it works
 
-- Mood classifier: Random Forest (scikit-learn).
-- Conversational agent: Gemini with LangGraph tools.
-- Interface: Streamlit.
-- TODO: dataset, features used for mood, how films are matched to a mood.
+- Mood classifier: Random Forest (scikit-learn) trained on song audio features such as danceability, energy, valence, acousticness, tempo and loudness. Users can move the sliders and see the predicted mood.
+- Chat assistant: an LLM agent built with LangGraph tools that searches the music and film data.
+- Interface: Streamlit, with pages for recommendations, mood prediction, chat and analytics.
+- Data: more than 114,000 songs and 7,400 films.
 
 ## My role
 
-TODO: solo or team, which parts I built.
-
-## Results
-
-TODO: model accuracy or evaluation, link to demo or repo.
+Final project of a team (Kelompok 4).

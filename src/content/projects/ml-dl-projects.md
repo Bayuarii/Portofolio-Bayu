@@ -2,7 +2,7 @@
 title: Machine learning and deep learning
 order: 6
 category: Coursework
-summary: Course notebooks, from U-Net brain tumor segmentation on MRI to a song mood map, an ANN in TensorFlow and an SVM classifier at 0.98 accuracy.
+summary: I enjoy building machine learning and deep learning models, from classifiers to neural networks.
 stack: [Python, TensorFlow, scikit-learn]
 image: ../../assets/projects/ml-dl-projects.png
 imageAlt: Notebook screenshots of a U-Net brain tumor segmentation result, a song mood scatter plot, an ANN model in TensorFlow and an SVM classification report with 0.98 accuracy
