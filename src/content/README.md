@@ -60,3 +60,13 @@ summary: Satu kalimat pencapaian, bahasa Inggris.
 logo: ../../assets/experience/nama.png   # opsional, PNG persegi (mis. 256x256); kosong = nomor urut
 ---
 ```
+
+## Jawaban chatbot Bayka
+
+Setelah mengubah isi folder ini, jalankan `npm run ingest` supaya Bayka membaca versi terbaru.
+`npm run ingest -- --dry` menampilkan potongan yang akan dibaca, tanpa API key.
+
+Fakta tentang dirimu yang tidak tampil di website (preferensi kerja, hobi, cerita di balik project) bisa ditulis
+di `knowledge/*.md`, misalnya `knowledge/about-me.md`. Tulis dengan heading `##` per topik. Folder ini hanya dibaca
+Bayka, tidak tampil di halaman.
+

@@ -141,18 +141,26 @@ Desain di folder `design/` hanya versi desktop 1440px. Versi HP dan tablet dibua
 - Tidak ada "→" di teks tombol, tidak ada pemisah "·".
 - Copy ditulis sebagai developer sungguhan, spesifik, tanpa kata pemasaran.
 
-## Chatbot "Ask Bayu"
+## Chatbot "Bayka" (section Ask Bayka)
 Alur `/api/chat`:
 1. Validasi input (Zod), batasi 500 karakter. Rate limit per IP (mis. 20 pesan/jam) disimpan di Neon.
 2. Embed pertanyaan dengan `gemini-embedding-2`, ambil 5 chunk terdekat dari tabel `documents` (pgvector).
-3. Kirim system prompt + chunk + riwayat singkat ke `GEMINI_MODEL`. Jika error 429/5xx, ulangi ke Groq (`GROQ_MODEL`).
-4. Stream jawaban ke widget.
+3. Kirim system prompt + chunk + riwayat singkat (6 pesan) ke `GEMINI_MODEL`. Jika gagal sebelum mulai menjawab
+   (429/5xx/key salah), ulangi ke Groq (`GROQ_MODEL`). Gagal di tengah jawaban tidak diulang.
+4. Stream jawaban (text/plain) ke widget, simpan pertanyaan + jawaban + model ke `chat_logs` (tanpa IP).
 System prompt: asisten bernama "Bayka" (asisten AI Bayu), hanya menjawab dari konteks portofolio, tidak mengarang,
 tidak membuat komitmen (harga, jadwal, kerja). Jika di luar konteks atau serius, arahkan ke WhatsApp/email.
-Jawab dalam bahasa pengguna.
+Jawab dalam bahasa pengguna. Pertanyaan di luar topik (pengetahuan umum, tugas, minta kode) ditolak sopan.
+Env dibaca lewat `astro:env/server` (skema di `astro.config.mjs`); tanpa key/DB, `/api/chat` membalas 503.
 
-Tabel minimal: `documents(id, source, chunk, embedding vector(768))`, `chat_logs`, `rate_limits`, `leads`.
-(Sesuaikan dimensi vector dengan output model embedding.)
+Sumber jawaban (`npm run ingest`, dijalankan ulang setiap konten berubah; `-- --dry` untuk melihat potongan):
+`src/content/projects`, `src/content/experience`, data di `src/data/site.ts`, dan folder opsional `src/content/knowledge/*.md`
+(fakta tentang Bayu yang tidak tampil di halaman, ditulis Bayu sendiri). Baris berisi `TODO` dilewati.
+Setup database: `npm run db:migrate` (migrasi di `drizzle/`, termasuk `CREATE EXTENSION vector`). Ubah skema:
+edit `src/lib/schema.ts` lalu `npm run db:generate`. Tes fallback provider: `npm test`.
+
+Tabel: `documents(id, source, chunk, embedding vector(768))`, `chat_logs`, `rate_limits` (key = HMAC IP).
+Tabel `leads` dibuat di langkah 6. Dimensi vector = `EMBEDDING_DIMENSIONS` di `src/lib/schema.ts`.
 
 ## Environment variables (.env, jangan di-commit)
 ```
