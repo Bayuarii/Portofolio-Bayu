@@ -76,7 +76,7 @@ export async function startAnswer(
   let lastError: unknown = new Error('No chat provider configured');
   for (const provider of providers) {
     const result = streamText({ model: provider.model, ...input, maxRetries: 1 });
-    const parts = result.fullStream[Symbol.asyncIterator]();
+    const parts = result.stream[Symbol.asyncIterator]();
     try {
       const first = await nextText(parts);
       return { provider: provider.name, chunks: remainingText(first, parts) };
