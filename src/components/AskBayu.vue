@@ -26,7 +26,7 @@ const messages: ChatMessage[] = [
       <div class="flex items-center gap-3">
         <span class="flex size-11 items-center justify-center rounded-full bg-forest text-lg font-bold text-lime" aria-hidden="true">B</span>
         <div>
-          <p class="m-0 leading-tight font-bold">Ask Bayu</p>
+          <p class="m-0 leading-tight font-bold">Bayka</p>
           <p class="m-0 flex items-center gap-1.5 text-[13px] leading-tight text-text-2">
             <span class="size-[7px] rounded-full bg-label" aria-hidden="true" />AI assistant, answers from my portfolio
           </p>

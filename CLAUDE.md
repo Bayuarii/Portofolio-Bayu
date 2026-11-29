@@ -147,7 +147,7 @@ Alur `/api/chat`:
 2. Embed pertanyaan dengan `gemini-embedding-2`, ambil 5 chunk terdekat dari tabel `documents` (pgvector).
 3. Kirim system prompt + chunk + riwayat singkat ke `GEMINI_MODEL`. Jika error 429/5xx, ulangi ke Groq (`GROQ_MODEL`).
 4. Stream jawaban ke widget.
-System prompt: asisten bernama "Bayu's assistant", hanya menjawab dari konteks portofolio, tidak mengarang,
+System prompt: asisten bernama "Bayka" (asisten AI Bayu), hanya menjawab dari konteks portofolio, tidak mengarang,
 tidak membuat komitmen (harga, jadwal, kerja). Jika di luar konteks atau serius, arahkan ke WhatsApp/email.
 Jawab dalam bahasa pengguna.
 
