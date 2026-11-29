@@ -32,7 +32,8 @@ function multicolor(name: string, flatFills: string[] = []): MulticolorLogo {
 }
 
 // wa.me butuh format internasional tanpa '+': 0896... -> 62896...
-const whatsappNumber = (import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '').replace(/^0/, '62');
+// Di luar Astro (scripts/ingest.ts lewat tsx) import.meta.env tidak ada; nilainya dari process.env.
+const whatsappNumber = (import.meta.env?.PUBLIC_WHATSAPP_NUMBER ?? globalThis.process?.env.PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '').replace(/^0/, '62');
 
 export const person = {
   name: 'Putu Bayu Ari Pradnya',
@@ -67,6 +68,10 @@ export const navLinks = [
   { href: '#experience', label: 'Experience' },
   { href: '#ask', label: 'Ask Bayka' },
 ] as const;
+
+/** Paragraf About. Juga dibaca scripts/ingest.ts sebagai sumber jawaban Bayka. */
+export const aboutIntro =
+  'I like the moment a model leaves the notebook and turns into something people can click. Most days that means Laravel and Vue on one screen, and a CNN training on medical images on the other.';
 
 export const heroWords = ['intelligent', 'useful', 'scalable', 'human'] as const;
 

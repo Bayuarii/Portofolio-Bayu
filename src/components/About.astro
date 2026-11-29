@@ -1,6 +1,6 @@
 ---
 import Icon from './ui/Icon.vue';
-import { person, stats } from '@/data/site';
+import { aboutIntro, person, stats } from '@/data/site';
 import { getRepoStats } from '@/lib/github';
 
 const { total: repoCount } = await getRepoStats(person.githubUser, [], person.publicReposFallback);
@@ -60,8 +60,7 @@ const { total: repoCount } = await getRepoStats(person.githubUser, [], person.pu
         <span class="display block">into products.</span>
       </h2>
       <p class="mt-7 mb-0 max-w-[560px] bg-(--bg-glass) text-lg text-text-2" data-reveal="lines">
-        I like the moment a model leaves the notebook and turns into something people can click. Most days that
-        means Laravel and Vue on one screen, and a CNN training on medical images on the other.
+        {aboutIntro}
       </p>
       <dl class="mt-10 grid grid-cols-3 gap-3" data-stagger>
         {
