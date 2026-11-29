@@ -4,8 +4,8 @@ import Icon from './ui/Icon.vue';
 import { navLinks, person } from '@/data/site';
 
 const linkClass = 'inline-flex min-h-11 items-center rounded-full px-4 no-underline';
-// Ask Bayka dibuat menonjol: pill surface, teks forest tebal, titik lime berdenyut seperti status online.
-const highlightClass = 'gap-2 bg-surface font-semibold text-accent-serif';
+// Ask Bayka dibuat menonjol: pill lime (light) / garis lime (dark), teks tebal, titik berdenyut seperti status online.
+const highlightClass = 'gap-2 border-[1.5px] border-(--ask-border) bg-(--ask-bg) font-semibold text-(--ask-text) hover:text-(--ask-text)';
 const navLink = (l: (typeof navLinks)[number]) => ('highlight' in l ? `${linkClass} ${highlightClass}` : linkClass);
 ---
 
@@ -15,7 +15,7 @@ const navLink = (l: (typeof navLinks)[number]) => ('highlight' in l ? `${linkCla
   >
     <!-- Desktop (md+) -->
     <ul class="hidden items-center gap-0.5 md:flex" role="list">
-      {navLinks.map((l) => <li><a href={l.href} class={navLink(l)}>{'highlight' in l && <span class="size-2.5 shrink-0 rounded-full border-[1.5px] border-forest bg-lime" data-ping aria-hidden="true" />}{l.label}</a></li>)}
+      {navLinks.map((l) => <li><a href={l.href} class={navLink(l)}>{'highlight' in l && <span class="size-2 shrink-0 rounded-full bg-(--ask-dot) [--ping:var(--ask-ping)]" data-ping aria-hidden="true" />}{l.label}</a></li>)}
     </ul>
     <a
       href={person.cv}
@@ -53,7 +53,7 @@ const navLink = (l: (typeof navLinks)[number]) => ('highlight' in l ? `${linkCla
       data-nav-panel
     >
       <ul role="list" class="flex flex-col">
-        {navLinks.map((l) => <li><a href={l.href} class={`${navLink(l)} w-full`}>{'highlight' in l && <span class="size-2.5 shrink-0 rounded-full border-[1.5px] border-forest bg-lime" data-ping aria-hidden="true" />}{l.label}</a></li>)}
+        {navLinks.map((l) => <li><a href={l.href} class={`${navLink(l)} w-full`}>{'highlight' in l && <span class="size-2 shrink-0 rounded-full bg-(--ask-dot) [--ping:var(--ask-ping)]" data-ping aria-hidden="true" />}{l.label}</a></li>)}
         <li>
           <a href={person.cv} download class={`${linkClass} w-full gap-1.5`}>
             <Icon name="download" size={14} />Download CV

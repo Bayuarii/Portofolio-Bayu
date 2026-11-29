@@ -43,6 +43,12 @@
   --switch-idle-icon: #9cb080;
   --fab-dot-bg: #d3f36b;
   --fab-dot-text: #273338;
+  /* Ask Bayka di nav: light = pill lime terisi, dark = garis lime (Let's talk dark sudah lime terisi) */
+  --ask-bg: #d3f36b;
+  --ask-text: #273338;
+  --ask-border: #d3f36b;
+  --ask-dot: #2b5748;
+  --ask-ping: rgb(43 87 72 / 0.55);
 
   /* di atas bidang forest, sama di dua tema */
   --on-forest-text: #c9d8c2;
@@ -95,4 +101,9 @@
   --switch-idle-icon: #6f8077;
   --fab-dot-bg: #2b5748;
   --fab-dot-text: #d3f36b;
+  --ask-bg: transparent;
+  --ask-text: #d3f36b;
+  --ask-border: #d3f36b;
+  --ask-dot: #d3f36b;
+  --ask-ping: rgb(211 243 107 / 0.7);
 }
