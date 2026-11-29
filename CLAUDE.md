@@ -79,7 +79,7 @@ default ikut `prefers-color-scheme`. Script kecil inline di `<head>` agar tidak 
 Transisi warna 300ms.
 
 ## Section homepage (urutan)
-1. Nav pill sticky: About, Work, Skills, Experience, Ask Bayu, tombol CV (download), theme switch, Let's talk.
+1. Nav pill sticky: About, Work, Skills, Experience, Ask Bayka, tombol CV (download), theme switch, Let's talk.
 2. Hero: badge nama, "BUILDING / {kata diketik: intelligent, useful, scalable, human} / WEB & ML PRODUCTS".
    "BUILDING" muncul outline lalu terisi. Latar: grid tipis + jaringan node yang tergambar dan berdenyut.
    Tombol: See my work, Download CV.
@@ -99,10 +99,10 @@ Transisi warna 300ms.
    label status dengan spinner + progress bar bergerak. Tanpa checklist.
 8. Experience: judul kiri, bingkai kanan setinggi ~3 item, isi di-scroll di dalam bingkai.
    Item di tengah bingkai opacity 1 dan nomornya terisi forest, lainnya 0.3. Latar pola titik bergerak.
-9. Ask Bayu: section forest, judul besar "Too busy to scroll? Just ask me.", jendela chat lebar ~960px,
+9. Ask Bayu: section forest, judul besar "Too busy to scroll? Just ask Bayka.", jendela chat lebar ~960px,
    chip pertanyaan cepat, indikator mengetik, tombol "Talk to the real Bayu" (WhatsApp). Latar cincin orbit.
 10. Contact: "LET'S talk.", email, WhatsApp, Download CV, LinkedIn, GitHub.
-11. Tombol melayang "Ask Bayu" di kanan bawah.
+11. Tombol melayang "Ask Bayka" di kanan bawah.
 
 ## Responsif (dikerjakan bersamaan dengan setiap section, bukan di akhir)
 Desain di folder `design/` hanya versi desktop 1440px. Versi HP dan tablet dibuat di kode dengan aturan ini:
