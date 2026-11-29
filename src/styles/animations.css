@@ -20,8 +20,8 @@
   50% { transform: scale(1.7); opacity: 0.3; }
 }
 @keyframes bp-ping {
-  0% { box-shadow: 0 0 0 0 var(--ping, rgb(211 243 107 / 0.7)); }
-  100% { box-shadow: 0 0 0 10px transparent; }
+  0% { box-shadow: 0 0 0 0 rgb(211 243 107 / 0.7); }
+  100% { box-shadow: 0 0 0 10px rgb(211 243 107 / 0); }
 }
 @keyframes bp-marquee {
   to { transform: translateX(-50%); }
