@@ -165,7 +165,7 @@ Tabel `leads` dibuat di langkah 6. Dimensi vector = `EMBEDDING_DIMENSIONS` di `s
 ## Environment variables (.env, jangan di-commit)
 ```
 GEMINI_API_KEY=
-GEMINI_MODEL=gemini-3.5-flash
+GEMINI_MODEL=gemini-3.8-flash
 GROQ_API_KEY=
 GROQ_MODEL=openai/gpt-oss-120b
 EMBEDDING_MODEL=gemini-embedding-2

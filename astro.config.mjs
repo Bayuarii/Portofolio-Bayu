@@ -16,7 +16,7 @@ export default defineConfig({
     // Opsional supaya build tetap jalan tanpa key; /api/chat membalas 503 bila belum diisi.
     schema: {
       GEMINI_API_KEY: envField.string({ ...secret, optional: true }),
-      GEMINI_MODEL: envField.string({ ...secret, default: 'gemini-3.5-flash' }),
+      GEMINI_MODEL: envField.string({ ...secret, default: 'gemini-3.8-flash' }),
       GROQ_API_KEY: envField.string({ ...secret, optional: true }),
       GROQ_MODEL: envField.string({ ...secret, default: 'openai/gpt-oss-120b' }),
       EMBEDDING_MODEL: envField.string({ ...secret, default: 'gemini-embedding-2' }),
