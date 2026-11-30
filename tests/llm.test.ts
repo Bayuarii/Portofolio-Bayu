@@ -39,7 +39,18 @@ function failing(name: string): ChatProvider {
   };
 }
 
-const input = { system: 'test', messages: [{ role: 'user' as const, content: 'hi' }] };
+/** Provider yang tidak pernah mengirim teks sampai dibatalkan. */
+function hanging(name: string): ChatProvider {
+  return {
+    name,
+    model: new MockLanguageModelV4({
+      doStream: ({ abortSignal }) =>
+        new Promise((_, reject) => abortSignal?.addEventListener('abort', () => reject(new Error('aborted')))),
+    }),
+  };
+}
+
+const input ={ system: 'test', messages: [{ role: 'user' as const, content: 'hi' }] };
 
 async function collect(chunks: AsyncGenerator<string>) {
   let text = '';
@@ -57,6 +68,17 @@ test('falls back to the next provider when the first fails before answering', as
   const answer = await startAnswer([failing('gemini'), replying('groq', ['From', ' Groq'])], input);
   assert.equal(answer.provider, 'groq');
   assert.equal(await collect(answer.chunks), 'From Groq');
+});
+
+test('falls back when the first provider returns no text', async () => {
+  const answer = await startAnswer([replying('gemini', []), replying('groq', ['Hi'])], input);
+  assert.equal(answer.provider, 'groq');
+});
+
+test('falls back when the first provider hangs past the timeout', async () => {
+  const answer = await startAnswer([hanging('gemini'), replying('groq', ['Hi'])], input, 50);
+  assert.equal(answer.provider, 'groq');
+  assert.equal(await collect(answer.chunks), 'Hi');
 });
 
 test('throws when every provider fails', async () => {

@@ -72,18 +72,28 @@ export interface Answer {
 export async function startAnswer(
   providers: ChatProvider[],
   input: { system: string; messages: ModelMessage[]; abortSignal?: AbortSignal },
+  firstTextTimeoutMs = 8_000,
 ): Promise<Answer> {
+  const { abortSignal, ...prompt } = input;
   let lastError: unknown = new Error('No chat provider configured');
   for (const provider of providers) {
-    const result = streamText({ model: provider.model, ...input, maxRetries: 1 });
+    // Provider yang menggantung (mis. Gemini saat sibuk) dihentikan supaya pengunjung tidak menunggu lama.
+    // Batas waktu hanya berlaku sampai teks pertama; setelah itu jawaban dibiarkan selesai.
+    const timeout = new AbortController();
+    const timer = setTimeout(() => timeout.abort(), firstTextTimeoutMs);
+    const signal = abortSignal ? AbortSignal.any([abortSignal, timeout.signal]) : timeout.signal;
+    const result = streamText({ model: provider.model, ...prompt, abortSignal: signal, maxRetries: 1 });
     const parts = result.stream[Symbol.asyncIterator]();
     try {
       const first = await nextText(parts);
+      if (!first) throw new Error(timeout.signal.aborted ? 'no text before timeout' : 'empty answer');
       return { provider: provider.name, chunks: remainingText(first, parts) };
     } catch (error) {
-      if (input.abortSignal?.aborted) throw error;
+      if (abortSignal?.aborted) throw error;
       console.warn(`[chat] ${provider.name} failed, trying next provider:`, error);
       lastError = error;
+    } finally {
+      clearTimeout(timer);
     }
   }
   throw lastError;

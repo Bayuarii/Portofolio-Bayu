@@ -103,10 +103,14 @@ function siteChunks(): Chunk[] {
         `Soft skills: ${softSkills.join(', ')}.`,
       ].join('\n'),
     },
-    ...ovenItems.map((item) => ({
-      source: `site/in-progress/${item.title}`,
-      chunk: `Work in progress (${item.status}, ${item.tag}): ${item.title}. ${item.description}`,
-    })),
+    {
+      // Satu potongan, supaya pertanyaan "sedang mengerjakan apa sekarang" menemukan semuanya sekaligus.
+      source: 'site/in-progress',
+      chunk: [
+        'What Bayu is currently working on right now (work in progress, not finished yet):',
+        ...ovenItems.map((item) => `- ${item.title} (${item.status}, ${item.tag}): ${item.description}`),
+      ].join('\n'),
+    },
   ];
 }
 
