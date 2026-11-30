@@ -16,8 +16,10 @@ const {
   description = 'Putu Bayu Ari Pradnya, web developer and machine learning engineer in Surabaya. Web apps in Laravel and Vue, deep learning for medical imaging.',
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
+// `site` di astro.config.mjs; cadangan ke URL request bila belum terbaca (server dev belum di-restart).
+const origin = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, origin);
+const ogImage = new URL('/og.png', origin);
 // Data terstruktur untuk mesin pencari. `<` di-escape supaya isi JSON tidak bisa menutup tag script.
 const personJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
