@@ -129,3 +129,10 @@
   scrollbar-width: thin;
   scrollbar-color: var(--sage) transparent;
 }
+
+/* Section di bawah layar pertama tidak di-layout/paint sampai mendekati layar. Layout pertama halaman penuh
+   memakan >1.5 detik di HP lambat (Lighthouse). `auto` mengingat tinggi asli setelah pernah tampil. */
+main > :not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

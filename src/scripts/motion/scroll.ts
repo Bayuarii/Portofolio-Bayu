@@ -22,6 +22,25 @@ const distance = () => (isDesktop() ? 40 : 24);
 /** Elemen di bawah layar pertama. Hanya ini yang disembunyikan dulu, supaya layar pertama tidak berkedip. */
 const belowFold = (el: Element) => el.getBoundingClientRect().top > window.innerHeight * 0.9;
 
+/**
+ * Siapkan animasi sekali, saat elemen mendekati layar (1.5x tinggi layar), bukan semuanya saat load.
+ * SplitText butuh layout per elemen; mengerjakan semua judul sekaligus memblokir HP lambat lebih dari 1 detik
+ * dan memaksa layout section yang seharusnya dilewati `content-visibility`.
+ */
+function whenNear(elements: Iterable<Element>, setup: (el: HTMLElement, entry: IntersectionObserverEntry) => void): void {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        setup(entry.target as HTMLElement, entry);
+      }
+    },
+    { rootMargin: '0px 0px 50% 0px' },
+  );
+  for (const el of elements) observer.observe(el);
+}
+
 function initSmoothScroll(): void {
   const lenis = new Lenis({ lerp: 0.1, anchors: { offset: NAV_OFFSET } });
   lenis.on('scroll', ScrollTrigger.update);
@@ -48,7 +67,7 @@ function keepTriggersInSync(): void {
 
 /** Judul section: kata naik dari balik garis (mask), berurutan. */
 function initHeadings(): void {
-  document.querySelectorAll<HTMLElement>('main h2').forEach((heading) => {
+  whenNear(document.querySelectorAll('main h2'), (heading) => {
     SplitText.create(heading, {
       type: 'words',
       mask: 'words',
@@ -70,11 +89,13 @@ function initHeadings(): void {
 
 /** Paragraf: baris demi baris naik dari balik garis. */
 function initParagraphs(): void {
-  document.querySelectorAll<HTMLElement>('[data-reveal="lines"]').forEach((paragraph) => {
+  whenNear(document.querySelectorAll('[data-reveal="lines"]'), (paragraph) => {
     SplitText.create(paragraph, {
       type: 'lines',
       mask: 'lines',
       autoSplit: true,
+      // Teks tetap utuh dan berurutan di DOM; aria-label di <p> tidak diizinkan (Lighthouse a11y).
+      aria: 'none',
       onSplit: (self) =>
         gsap.from(self.lines, {
           yPercent: 100,
@@ -103,8 +124,9 @@ function initBlocks(): void {
 
 /** Grup elemen kecil (chip, tombol, statistik): anak-anaknya muncul cepat berurutan. */
 function initStaggerGroups(): void {
-  document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((group) => {
-    if (!belowFold(group)) return;
+  whenNear(document.querySelectorAll('[data-stagger]'), (group, entry) => {
+    // Posisi dari IntersectionObserver, tanpa memaksa layout. Grup di layar pertama tidak disembunyikan.
+    if (entry.boundingClientRect.top <= window.innerHeight * 0.9) return;
     const items = [...group.children] as HTMLElement[];
     gsap.from(items, {
       opacity: 0,

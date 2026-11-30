@@ -20,6 +20,9 @@ if (!reducedMotion) {
     window.scrollTo(0, 0);
   }
   initOffscreenPause();
-  // GSAP/Lenis/Motion dimuat terpisah agar tidak ikut diunduh bila reduced motion.
-  void import('./scroll').then(({ initScrollAnimations }) => initScrollAnimations());
+  // GSAP/Lenis/Motion dimuat terpisah agar tidak ikut diunduh bila reduced motion. Ditunda sampai browser
+  // senggang supaya tidak menghambat layar pertama (LCP); yang dianimasikan hanya isi di bawah layar pertama.
+  const start = () => void import('./scroll').then(({ initScrollAnimations }) => initScrollAnimations());
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
+  else setTimeout(start, 200);
 }

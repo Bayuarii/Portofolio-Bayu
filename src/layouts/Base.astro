@@ -2,6 +2,9 @@
 import '@/styles/global.css';
 import { THEME_STORAGE_KEY } from '@/lib/theme';
 import { person } from '@/data/site';
+// Font hero dimuat lebih awal (tanpa menunggu CSS) supaya judul besar langsung tampil dengan font akhir.
+import heroSerif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import heroSans from '@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -42,6 +45,8 @@ const personJsonLd = JSON.stringify({
     <meta name="theme-color" content="#121A1C" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={heroSans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={heroSerif} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap.xml" />
 
     <meta property="og:type" content="website" />
