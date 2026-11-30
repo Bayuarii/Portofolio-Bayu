@@ -21,6 +21,8 @@ export default defineConfig({
       GROQ_MODEL: envField.string({ ...secret, default: 'openai/gpt-oss-120b' }),
       EMBEDDING_MODEL: envField.string({ ...secret, default: 'gemini-embedding-2' }),
       DATABASE_URL: envField.string({ ...secret, optional: true }),
+      TELEGRAM_BOT_TOKEN: envField.string({ ...secret, optional: true }),
+      TELEGRAM_CHAT_ID: envField.string({ ...secret, optional: true }),
     },
   },
   vite: {

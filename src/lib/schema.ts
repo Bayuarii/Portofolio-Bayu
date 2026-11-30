@@ -31,3 +31,12 @@ export const chatLogs = pgTable('chat_logs', {
   model: text('model').notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
+
+/** Kontak yang ditinggalkan pengunjung lewat form di jendela Bayka. Dikirim juga ke Telegram. */
+export const leads = pgTable('leads', {
+  id: serial('id').primaryKey(),
+  name: text('name').notNull(),
+  contact: text('contact').notNull(),
+  message: text('message').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});

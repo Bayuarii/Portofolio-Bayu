@@ -18,7 +18,7 @@ export async function visitorKey(ip: string, secret: string): Promise<string> {
 }
 
 /** Hitung pesan ini dan kembalikan true bila masih di bawah batas. Satu query atomik, aman bila paralel. */
-export async function consumeRateLimit(db: Db, key: string): Promise<boolean> {
+export async function consumeRateLimit(db: Db, key: string, max: number = RATE_LIMIT.max): Promise<boolean> {
   const window = sql.raw(`interval '${RATE_LIMIT.windowMinutes} minutes'`);
   const rows = await db.execute<{ count: number }>(sql`
     insert into rate_limits (key, window_start, count) values (${key}, now(), 1)
@@ -28,5 +28,5 @@ export async function consumeRateLimit(db: Db, key: string): Promise<boolean> {
     returning count
   `);
   // shortcut: baris lama tidak pernah dihapus; tambahkan pembersihan berkala bila tabel membesar.
-  return Number(rows.rows[0]?.count ?? 0) <= RATE_LIMIT.max;
+  return Number(rows.rows[0]?.count ?? 0) <= max;
 }

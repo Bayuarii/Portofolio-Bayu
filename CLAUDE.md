@@ -160,7 +160,10 @@ Setup database: `npm run db:migrate` (migrasi di `drizzle/`, termasuk `CREATE EX
 edit `src/lib/schema.ts` lalu `npm run db:generate`. Tes fallback provider: `npm test`.
 
 Tabel: `documents(id, source, chunk, embedding vector(768))`, `chat_logs`, `rate_limits` (key = HMAC IP).
-Tabel `leads` dibuat di langkah 6. Dimensi vector = `EMBEDDING_DIMENSIONS` di `src/lib/schema.ts`.
+Dimensi vector = `EMBEDDING_DIMENSIONS` di `src/lib/schema.ts`.
+
+Lead: tombol "Leave your contact" di jendela Bayka membuka form (nama, email/WA, pesan, honeypot) ke `/api/lead`.
+Zod -> rate limit 5/jam (`lead:` + HMAC IP) -> simpan ke `leads` -> `sendMessage` Telegram (gagal notif tidak membatalkan simpan).
 
 ## Environment variables (.env, jangan di-commit)
 ```
