@@ -8,6 +8,8 @@ const secret = { context: /** @type {const} */ ('server'), access: /** @type {co
 
 // Halaman di-prerender (static). Endpoint API memakai `export const prerender = false`.
 export default defineConfig({
+  // URL produksi untuk canonical, Open Graph dan sitemap. Ganti bila memakai domain sendiri.
+  site: 'https://portofolio-bayu.vercel.app',
   output: 'static',
   adapter: vercel(),
   integrations: [vue()],
