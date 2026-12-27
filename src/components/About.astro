@@ -1,5 +1,6 @@
 ---
-import Icon from './ui/Icon.vue';
+import { Image } from 'astro:assets';
+import profilePhoto from '@/assets/profile.jpg'; // sudah dipotong dan hitam putih
 import { aboutIntro, person, stats } from '@/data/site';
 import { getRepoStats } from '@/lib/github';
 
@@ -23,9 +24,13 @@ const { total: repoCount } = await getRepoStats(person.githubUser, [], person.pu
         class="relative flex h-[400px] flex-col items-center justify-center gap-2 overflow-hidden rounded-[28px] bg-(--photo-bg) text-accent-serif sm:h-[520px]"
         data-clip-reveal
       >
-        <!-- TODO: foto profil hitam putih (public/images/), ganti placeholder ini dengan <Image> -->
-        <Icon name="person" size={56} strokeWidth={1.3} />
-        <span class="text-[13px]">TODO: photo, black and white</span>
+        <Image
+          src={profilePhoto}
+          alt="Putu Bayu Ari Pradnya on a tennis court, smiling with a raised fist"
+          widths={[400, 600, 900]}
+          sizes="(min-width: 1024px) 500px, 90vw"
+          class="absolute inset-0 size-full object-cover"
+        />
         <div
           class="absolute inset-x-[18%] top-[14%] h-[52%] rounded-[10px] border-2 border-lime"
           aria-hidden="true"
