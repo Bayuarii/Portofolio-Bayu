@@ -14,7 +14,11 @@ export async function visitorKey(ip: string, secret: string): Promise<string> {
     'sign',
   ]);
   const signature = await crypto.subtle.sign('HMAC', key, enc.encode(ip));
-  return Buffer.from(signature).toString('base64url');
+  // base64url tanpa Buffer, supaya jalan juga di Cloudflare Workers
+  return btoa(String.fromCharCode(...new Uint8Array(signature)))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
 }
 
 /** Hitung pesan ini dan kembalikan true bila masih di bawah batas. Satu query atomik, aman bila paralel. */

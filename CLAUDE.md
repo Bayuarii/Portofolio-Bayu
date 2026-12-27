@@ -11,7 +11,8 @@ File itu adalah mockup dari kanvas desain. Ikuti tata letak, warna, teks, dan an
 tapi tulis ulang sebagai komponen Astro/Vue yang bersih. Jangan menyalin `support.js`, tag `<x-dc>`, atau `<helmet>`.
 
 ## Aturan utama
-- Hosting 100% gratis di Vercel (Hobby). Jangan menambah layanan berbayar.
+- Hosting 100% gratis: Vercel (Hobby, default) atau Cloudflare Workers (free). Jangan menambah layanan berbayar.
+  Kode harus jalan di keduanya: tanpa API khusus Node (mis. `Buffer`) di kode server.
 - Semua API key hanya di environment variable server, tidak pernah di kode frontend.
 - Bahasa konten website: Inggris. Komentar kode boleh Indonesia.
 - Hormati `prefers-reduced-motion`: matikan Lenis, marquee, latar beranimasi, dan animasi scroll.
@@ -178,6 +179,10 @@ TELEGRAM_CHAT_ID=
 PUBLIC_WHATSAPP_NUMBER=
 GITHUB_TOKEN=            # opsional, menaikkan batas GitHub API saat build
 ```
+Cloudflare: build variable `DEPLOY_TARGET=cloudflare` (+ `SITE_URL`, `PUBLIC_WHATSAPP_NUMBER`), build `npm run build`, deploy `npx wrangler deploy`
+(config dibuat adapter di `dist/server/wrangler.json`). Secret diisi di Workers > Settings > Variables and Secrets.
+Tes lokal runtime Workers: build Cloudflare lalu `npx wrangler dev` (membaca `.env`).
+
 Jumlah repo GitHub (tanpa fork) diambil saat build (`src/lib/github.ts`), cadangan `publicReposFallback` di `site.ts`.
 Build ulang harian lewat `.github/workflows/daily-rebuild.yml`, butuh secret `VERCEL_DEPLOY_HOOK_URL` di repo GitHub.
 Buat `.env.example` tanpa nilai. Pastikan `.env` ada di `.gitignore`.

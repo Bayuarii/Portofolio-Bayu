@@ -2,16 +2,18 @@
 import { defineConfig, envField } from 'astro/config';
 import vue from '@astrojs/vue';
 import vercel from '@astrojs/vercel';
+import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 
 const secret = { context: /** @type {const} */ ('server'), access: /** @type {const} */ ('secret') };
 
 // Halaman di-prerender (static). Endpoint API memakai `export const prerender = false`.
 export default defineConfig({
-  // URL produksi untuk canonical, Open Graph dan sitemap. Ganti bila memakai domain sendiri.
-  site: 'https://portofolio-bayu.vercel.app',
+  // URL produksi untuk canonical, Open Graph dan sitemap. SITE_URL (build variable) untuk hosting/domain lain.
+  site: process.env.SITE_URL || 'https://portofolio-bayu.vercel.app',
   output: 'static',
-  adapter: vercel(),
+  // Vercel default. Cloudflare: build dengan DEPLOY_TARGET=cloudflare (gambar dioptimasi saat build).
+  adapter: process.env.DEPLOY_TARGET === 'cloudflare' ? cloudflare({ imageService: 'compile' }) : vercel(),
   integrations: [vue()],
   env: {
     // Dibaca saat runtime di server (Vercel Function), tidak pernah masuk bundle browser.
