@@ -42,7 +42,7 @@ export const person = {
   city: 'Surabaya',
   github: 'https://github.com/Bayuarii',
   linkedin: 'https://www.linkedin.com/in/PutuBayuAri',
-  cv: '/cv/Putu-Bayu-CV.pdf', // TODO: file CV PDF belum ada di public/cv/
+  cv: '/cv/Putu-Bayu-CV.pdf',
   // Dari PUBLIC_WHATSAPP_NUMBER (.env lokal + Environment Variables di Vercel). Kosong = tombol disembunyikan.
   whatsapp: whatsappNumber ? `https://wa.me/${whatsappNumber}` : null,
   githubUser: 'Bayuarii',
