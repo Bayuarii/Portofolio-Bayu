@@ -14,7 +14,7 @@ async function fetchOwnRepoNames(user: string): Promise<string[]> {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'portfolio-build',
   };
-  // Opsional: tanpa token batasnya 60 request/jam per IP (mesin build Vercel dipakai bersama).
+  // Opsional: tanpa token batasnya 60 request/jam per IP (mesin build dipakai bersama).
   const token = import.meta.env?.GITHUB_TOKEN; // tanpa prefix PUBLIC_: hanya di server/build. `?.`: aman di luar Astro (tsx)
   if (token) headers.Authorization = `Bearer ${token}`;
 

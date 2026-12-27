@@ -43,7 +43,7 @@ export const person = {
   github: 'https://github.com/Bayuarii',
   linkedin: 'https://www.linkedin.com/in/PutuBayuAri',
   cv: '/cv/Putu-Bayu-CV.pdf',
-  // Dari PUBLIC_WHATSAPP_NUMBER (.env lokal + Environment Variables di Vercel). Kosong = tombol disembunyikan.
+  // Dari PUBLIC_WHATSAPP_NUMBER (.env lokal + build variable di Cloudflare). Kosong = tombol disembunyikan.
   whatsapp: whatsappNumber ? `https://wa.me/${whatsappNumber}` : null,
   githubUser: 'Bayuarii',
   // Cadangan bila GitHub API gagal saat build. Angka asli diambil otomatis (lib/github.ts).

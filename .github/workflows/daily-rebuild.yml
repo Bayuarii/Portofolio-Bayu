@@ -1,5 +1,7 @@
-# Build ulang website sekali sehari supaya jumlah repo GitHub (dan data build-time lain) tetap terbaru.
-# Butuh secret VERCEL_DEPLOY_HOOK_URL (Vercel: Settings > Git > Deploy Hooks). Tanpa secret, job dilewati.
+# Build dan deploy ulang ke Cloudflare sekali sehari supaya jumlah repo GitHub (dan data build-time lain) tetap terbaru.
+# Butuh secret repo GitHub: CLOUDFLARE_API_TOKEN (template "Edit Cloudflare Workers"), CLOUDFLARE_ACCOUNT_ID,
+# SITE_URL dan PUBLIC_WHATSAPP_NUMBER. Tanpa CLOUDFLARE_API_TOKEN, job dilewati.
+# Secret runtime (GEMINI_API_KEY dst.) tetap tersimpan di Cloudflare dan tidak diubah oleh deploy ini.
 name: Daily rebuild
 
 on:
@@ -7,18 +9,35 @@ on:
     - cron: '0 1 * * *' # 01:00 UTC = 08:00 WIB
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
-  trigger-deploy:
+  deploy:
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Trigger Vercel deploy hook
+      - name: Skip without Cloudflare token
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "CLOUDFLARE_API_TOKEN belum diset, dilewati."
+      - uses: actions/checkout@v4
+        if: env.CLOUDFLARE_API_TOKEN != ''
+      - uses: actions/setup-node@v4
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        with:
+          node-version: 24
+          cache: npm
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npm ci
+      - name: Build
+        if: env.CLOUDFLARE_API_TOKEN != ''
         env:
-          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
-        run: |
-          if [ -z "$HOOK" ]; then
-            echo "VERCEL_DEPLOY_HOOK_URL belum diset, dilewati."
-            exit 0
-          fi
-          curl --fail --silent --show-error -X POST "$HOOK"
+          SITE_URL: ${{ secrets.SITE_URL }}
+          PUBLIC_WHATSAPP_NUMBER: ${{ secrets.PUBLIC_WHATSAPP_NUMBER }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: npm run build
+      - name: Deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx wrangler deploy

@@ -11,8 +11,8 @@ File itu adalah mockup dari kanvas desain. Ikuti tata letak, warna, teks, dan an
 tapi tulis ulang sebagai komponen Astro/Vue yang bersih. Jangan menyalin `support.js`, tag `<x-dc>`, atau `<helmet>`.
 
 ## Aturan utama
-- Hosting 100% gratis: Vercel (Hobby, default) atau Cloudflare Workers (free). Jangan menambah layanan berbayar.
-  Kode harus jalan di keduanya: tanpa API khusus Node (mis. `Buffer`) di kode server.
+- Hosting 100% gratis di Cloudflare Workers (free plan, keputusan 2026-12-27; sebelumnya Vercel). Jangan menambah layanan berbayar.
+  Kode server jalan di runtime Workers: tanpa API khusus Node (mis. `Buffer`). CPU free 10 ms/request (waktu tunggu I/O tidak dihitung).
 - Semua API key hanya di environment variable server, tidak pernah di kode frontend.
 - Bahasa konten website: Inggris. Komentar kode boleh Indonesia.
 - Hormati `prefers-reduced-motion`: matikan Lenis, marquee, latar beranimasi, dan animasi scroll.
@@ -21,7 +21,7 @@ tapi tulis ulang sebagai komponen Astro/Vue yang bersih. Jangan menyalin `suppor
 ## Tech stack
 | Bagian | Pilihan |
 |---|---|
-| Framework | Astro + `@astrojs/vercel` (output hybrid / server untuk endpoint API) |
+| Framework | Astro + `@astrojs/cloudflare` (halaman static, endpoint API di Worker) |
 | Komponen interaktif | Vue 3 sebagai Astro island (`client:visible` / `client:idle`) |
 | Styling | Tailwind CSS, warna lewat CSS variable (lihat Design tokens) |
 | Konten | Markdown + Astro Content Collections (`src/content/projects`, `src/content/experience`) |
@@ -179,12 +179,13 @@ TELEGRAM_CHAT_ID=
 PUBLIC_WHATSAPP_NUMBER=
 GITHUB_TOKEN=            # opsional, menaikkan batas GitHub API saat build
 ```
-Cloudflare: build variable `DEPLOY_TARGET=cloudflare` (+ `SITE_URL`, `PUBLIC_WHATSAPP_NUMBER`), build `npm run build`, deploy `npx wrangler deploy`
-(config dibuat adapter di `dist/server/wrangler.json`). Secret diisi di Workers > Settings > Variables and Secrets.
-Tes lokal runtime Workers: build Cloudflare lalu `npx wrangler dev` (membaca `.env`).
+Deploy (Cloudflare Workers Builds dari GitHub): build `npm run build`, deploy `npx wrangler deploy`
+(config dibuat adapter di `dist/server/wrangler.json`). Build variable: `SITE_URL`, `PUBLIC_WHATSAPP_NUMBER`. Secret runtime di Workers > Settings > Variables and Secrets.
+Tes lokal hasil build di runtime Workers: `npm run build` lalu `npx wrangler dev` (membaca `.env`).
 
 Jumlah repo GitHub (tanpa fork) diambil saat build (`src/lib/github.ts`), cadangan `publicReposFallback` di `site.ts`.
-Build ulang harian lewat `.github/workflows/daily-rebuild.yml`, butuh secret `VERCEL_DEPLOY_HOOK_URL` di repo GitHub.
+Build ulang harian lewat `.github/workflows/daily-rebuild.yml` (build + `wrangler deploy`), butuh secret GitHub
+`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `SITE_URL`, `PUBLIC_WHATSAPP_NUMBER`.
 Buat `.env.example` tanpa nilai. Pastikan `.env` ada di `.gitignore`.
 
 ## Konten yang masih placeholder
@@ -192,7 +193,7 @@ Foto profil, screenshot project, deskripsi ByBangunan dan Cahaya Laundry, hasil 
 isi Experience (organisasi, peran, tahun), file CV PDF, nomor WhatsApp. Tandai dengan `TODO:` dan jangan dikarang.
 
 ## Urutan kerja
-1. Setup Astro + Vue + Tailwind + tokens + theme switch, deploy kosong ke Vercel.
+1. Setup Astro + Vue + Tailwind + tokens + theme switch, deploy kosong (sekarang Cloudflare).
 2. Bangun section statis sesuai desain (light dan dark), langsung responsif per section (lihat bagian Responsif).
 3. Tambah animasi (Lenis, GSAP, Motion) dan latar beranimasi.
 4. Content Collections untuk projects dan experience.
