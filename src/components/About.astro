@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import profilePhoto from '@/assets/profile.jpg'; // sudah dipotong dan hitam putih
+import profilePhoto from '@/assets/profile.jpg'; // sudah dipotong (kepala sampai pinggang)
 import { aboutIntro, person, stats } from '@/data/site';
 import { getRepoStats } from '@/lib/github';
 
@@ -31,16 +31,6 @@ const { total: repoCount } = await getRepoStats(person.githubUser, [], person.pu
           sizes="(min-width: 1024px) 500px, 90vw"
           class="absolute inset-0 size-full object-cover"
         />
-        <div
-          class="absolute inset-x-[18%] top-[14%] h-[52%] rounded-[10px] border-2 border-lime"
-          aria-hidden="true"
-        >
-        </div>
-        <span
-          class="absolute top-[calc(14%-28px)] left-[18%] rounded-md bg-lime px-2.5 py-0.5 text-xs font-semibold text-(--on-lime)"
-          aria-hidden="true">person 0.99</span
-        >
-        <div class="absolute inset-x-0 top-[40%] h-0.5 bg-lime opacity-80" aria-hidden="true" data-scan></div>
       </div>
 
       <svg
